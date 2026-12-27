@@ -11,6 +11,25 @@
 <div id="controls"><button id="prev">BACK</button><button id="play">PAUSE</button><div id="progress"><div id="bar"></div></div><button id="next">NEXT</button><button id="sound">SOUND ON</button></div>
 <div id="intro"><div class="eyebrow">AN IMMERSIVE CINEMATIC STORY</div><div class="mainTitle">THE ISLAND</div><div class="sub">PART ONE · THE VOYAGE</div><button id="start">ENTER THE STORY</button></div>
 <div id="loading">BUILDING THE WORLD…</div>
+<script>
+(function(){
+ const panel=document.getElementById('loading');
+ let finished=false;
+ window.__islandReady=function(){finished=true;panel.classList.add('hide')};
+ function show(message){
+  if(finished)return;
+  panel.classList.remove('hide');
+  panel.textContent='STARTUP ERROR: '+String(message||'Unknown error').slice(0,220);
+  panel.style.padding='24px';
+  panel.style.textAlign='center';
+  panel.style.lineHeight='1.6';
+ }
+ window.addEventListener('error',function(e){show(e.message||'A script failed to load')});
+ window.addEventListener('unhandledrejection',function(e){show(e.reason&&e.reason.message||e.reason||'A module failed to load')});
+ setTimeout(function(){if(!finished&&panel.textContent.indexOf('STARTUP ERROR:')!==0)show('The 3D world did not finish starting. Please send this message to support: '+location.href)},12000);
+ window.__islandShowError=show;
+})();
+</script>
 <script type="module">
 let THREE;
 try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
@@ -223,5 +242,5 @@ if(o.userData.legL){const a=o.userData.walk?Math.sin(t*7+o.userData.phase)*.24:M
 if(camera.userData.base&&camera.userData.target&&playing){const p=Math.min(1,shotTimer/shotDuration),base=camera.userData.base,target=camera.userData.target;const dolly=(p-.5)*.22;camera.position.set(base.x+Math.sin(p*Math.PI)*.08,base.y+Math.sin(t*1.2)*.012,base.z+dolly);camera.lookAt(target.x+Math.sin(t*.22)*.035,target.y,target.z);}
 renderer.render(scene,camera)}
 const clock=new THREE.Clock();function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
-startShot(0);$('loading').classList.add('hide');animate();
+try{startShot(0);window.__islandReady();animate()}catch(error){window.__islandShowError(error&&error.stack||error)}
 </script></body></html>
