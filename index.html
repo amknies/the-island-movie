@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; media-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline'; img-src data:; media-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>THE ISLAND — Part 1</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:#f4f0e8;font-family:Arial,sans-serif}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0007,transparent 25%,transparent 72%,#0009)}#bars:before,#bars:after{content:"";position:absolute;left:0;right:0;height:clamp(14px,4vh,42px);background:#030507;pointer-events:none;z-index:2}#bars:before{top:0}#bars:after{bottom:0}header{position:absolute;z-index:3;top:44px;left:5vw;right:5vw;display:flex;justify-content:space-between;font-size:10px;letter-spacing:3px;color:#c5c6c2}header b{font-weight:500;color:#d9bd8c}#caption{position:absolute;z-index:3;left:8vw;bottom:clamp(72px,10vh,110px);font-size:clamp(12px,1.8vw,18px);letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 8px #000;max-width:76vw}#controls{position:absolute;z-index:4;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#071019e8;border:1px solid #ffffff25;border-radius:28px;padding:7px 10px;backdrop-filter:blur(8px)}button{background:#192630;color:#f4f0e8;border:1px solid #ffffff35;border-radius:20px;padding:9px 13px;font-size:11px;letter-spacing:1px}button:disabled{opacity:.35}#progress{width:min(20vw,150px);height:3px;background:#ffffff35;border-radius:5px;overflow:hidden}#bar{height:100%;width:0;background:#d7b77c}#intro{position:absolute;z-index:5;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#182630f2,#020609 75%);transition:opacity .8s}.hide{opacity:0!important;pointer-events:none!important}.eyebrow{letter-spacing:5px;color:#d2b37d;font-size:10px}.mainTitle{font-family:Georgia,serif;font-size:clamp(42px,8vw,88px);letter-spacing:8px;margin:14px 0}.sub{color:#c3c6c3;letter-spacing:3px;font-size:11px;margin-bottom:26px}#start{padding:13px 30px;border-radius:3px;letter-spacing:2px;background:#d4bd96;color:#111;border:0}#loading{position:absolute;inset:0;display:grid;place-content:center;color:#ddd;font-size:12px;letter-spacing:2px;z-index:8;background:#05090d}#loading.hide{display:none}
@@ -12,7 +12,16 @@
 <div id="intro"><div class="eyebrow">AN IMMERSIVE CINEMATIC STORY</div><div class="mainTitle">THE ISLAND</div><div class="sub">PART ONE · THE VOYAGE</div><button id="start">ENTER THE STORY</button></div>
 <div id="loading">BUILDING THE WORLD…</div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
+catch (primaryError) {
+  try { THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }
+  catch (fallbackError) {
+    const loading = document.getElementById('loading');
+    loading.textContent = 'THE 3D ENGINE COULD NOT LOAD. CHECK YOUR CONNECTION AND REFRESH.';
+    throw fallbackError;
+  }
+}
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07121b);scene.fog=new THREE.FogExp2(0x111a20,.014);
 const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,240);
