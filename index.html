@@ -1,141 +1,236 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111b">
 <title>THE ISLAND — Part 1</title>
 <style>
-:root{color-scheme:dark;--gold:#e5bd75;--muted:#a9b5c2}*{box-sizing:border-box}body{margin:0;background:#050a10;color:#f5f2eb;font-family:Georgia,'Times New Roman',serif;overflow:hidden}.app{height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 20%,#172535,#050a10 75%)}header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff16;font:11px/1.2 Arial,sans-serif;letter-spacing:3px;color:#c7cbd0}header b{color:var(--gold);font-weight:600}.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#101b25;isolation:isolate}.backdrop{position:absolute;inset:0;overflow:hidden;transition:background 1.2s ease;background:linear-gradient(#071522 0%,#16384b 55%,#0b1720 100%)}.backdrop.ocean{background:linear-gradient(#071522,#14364a 55%,#07111b)}.backdrop.storm{background:linear-gradient(#111923,#27333d 45%,#08131d)}.backdrop.beach{background:linear-gradient(#8db6bf 0%,#e0b98b 52%,#b98254 53%,#263d35 100%)}.backdrop.jungle{background:linear-gradient(#9baf9c 0%,#385b49 42%,#102b25 100%)}.backdrop.night{background:linear-gradient(#030711,#101c2a 55%,#07100f)}.backdrop.cabin{background:linear-gradient(#1b302d,#101b20 55%,#070d12)}
-.sun{position:absolute;width:90px;height:90px;border-radius:50%;background:#e8c99a;filter:blur(1px);top:13%;right:17%;box-shadow:0 0 60px #e6c18a77}.horizon{position:absolute;left:-10%;right:-10%;height:28%;bottom:18%;border-radius:50% 50% 0 0;background:#0b2630;opacity:.7}.wave{position:absolute;left:-20%;width:140%;height:90px;border-top:2px solid #a9d2d244;border-radius:50%;animation:wave 8s linear infinite;bottom:15%;}.wave.w2{bottom:22%;animation-duration:12s;opacity:.5}.wave.w3{bottom:7%;animation-duration:10s;opacity:.35}@keyframes wave{from{transform:translateX(-4%) scaleY(.8)}to{transform:translateX(4%) scaleY(1.2)}}.land{position:absolute;bottom:0;width:100%;height:35%;background:linear-gradient(#c49a68,#78533e);clip-path:polygon(0 26%,15% 13%,31% 21%,50% 9%,72% 20%,90% 12%,100% 24%,100% 100%,0 100%)}.tree{position:absolute;bottom:15%;width:14px;height:170px;background:#172b24;transform-origin:bottom;border-radius:8px}.tree:before{content:'';position:absolute;width:120px;height:100px;left:-54px;top:-62px;background:#173c30;clip-path:polygon(50% 0,100% 55%,72% 48%,100% 100%,0 100%,28% 48%,0 55%)}.tree.t1{left:10%;height:190px}.tree.t2{left:83%;height:220px;transform:scale(1.2)}.tree.t3{left:70%;height:130px;transform:scale(.8)}.ship{position:absolute;bottom:24%;left:50%;width:min(52vw,460px);height:105px;transform:translateX(-50%);background:linear-gradient(#d7d4ca 0 55%,#28313a 56%);clip-path:polygon(0 0,100% 0,85% 72%,72% 100%,20% 100%,8% 72%);filter:drop-shadow(0 12px 10px #0008);animation:rock 3s ease-in-out infinite}.ship:before{content:'';position:absolute;top:-38px;left:25%;width:50%;height:40px;background:repeating-linear-gradient(90deg,#d9d4c9 0 30px,#9ca5a5 30px 34px);border-top:5px solid #d5d0c4}@keyframes rock{0%,100%{transform:translateX(-50%) rotate(-1deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}.rain{position:absolute;inset:-20%;opacity:0;background:repeating-linear-gradient(105deg,transparent 0 15px,#c9d8e044 16px 18px,transparent 19px 33px);animation:rain .22s linear infinite;pointer-events:none}.storm .rain,.night .rain{opacity:.55}@keyframes rain{to{transform:translateY(35px)}}.lightning{position:absolute;inset:0;background:#e6f4ff;opacity:0;pointer-events:none}.lightning.flash{animation:flash .45s ease-out}@keyframes flash{0%{opacity:.8}20%{opacity:0}40%{opacity:.45}100%{opacity:0}}.cabin-shape{position:absolute;bottom:17%;left:50%;width:min(46vw,330px);height:170px;transform:translateX(-50%);background:linear-gradient(90deg,#30251d,#6d4b32 48%,#2d211b);border:7px solid #261e1a;box-shadow:0 15px 25px #0008}.cabin-shape:before{content:'';position:absolute;left:-22px;right:-22px;top:-58px;height:80px;background:#392a21;clip-path:polygon(50% 0,100% 100%,0 100%)}.cabin-shape:after{content:'';position:absolute;left:15%;top:32%;width:50px;height:55px;background:#182a32;border:5px solid #241b16;box-shadow:145px 0 #182a32,145px 0 0 5px #241b16}.door{position:absolute;bottom:0;left:43%;width:50px;height:102px;background:#1a1715;border:4px solid #211711}.figure{position:absolute;bottom:14%;left:49%;width:23px;height:92px;background:#090c12;border-radius:14px 14px 4px 4px;filter:drop-shadow(0 0 10px #000)}.figure:before{content:'';position:absolute;width:28px;height:28px;left:-2px;top:-24px;border-radius:50%;background:#090c12}.figure.f2{left:22%;transform:scale(.82)}.figure.f3{left:76%;transform:scale(.9)}.figure.hidden{display:none}.glow{position:absolute;width:20px;height:20px;border-radius:50%;background:#f8d99a;box-shadow:0 0 25px 12px #f4c77888;left:50%;bottom:25%;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}.titlecard{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#06101bd9,#03070deF);z-index:5;transition:opacity .8s}.titlecard.hide{opacity:0;pointer-events:none}.eyebrow{font:10px Arial,sans-serif;letter-spacing:6px;color:var(--gold);margin-bottom:18px}.titlecard h1{font-size:clamp(48px,10vw,100px);letter-spacing:8px;margin:0;text-shadow:0 5px 35px #000}.titlecard p{font:12px Arial,sans-serif;letter-spacing:4px;color:#c5cbd0;margin-top:18px}.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 30%,#0009 100%)}.content{position:absolute;left:0;right:0;bottom:0;padding:26px clamp(18px,6vw,76px) 25px;background:linear-gradient(transparent,#03070beF 28%);z-index:3}.chapter{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--gold);margin-bottom:9px}.caption{font-size:clamp(17px,2.4vw,25px);line-height:1.45;max-width:950px;min-height:2.9em;text-shadow:0 2px 8px #000}.speaker{font:10px Arial,sans-serif;letter-spacing:2px;color:#aab8c5;margin-top:12px;text-transform:uppercase}.controls{height:auto;min-height:88px;padding:13px 18px max(13px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:#070c12;border-top:1px solid #ffffff18;font-family:Arial,sans-serif}.control{border:1px solid #ffffff35;background:#111b26;color:#f5f2eb;border-radius:50%;width:42px;height:42px;font-size:15px;cursor:pointer}.control.primary{background:#d7b477;color:#10151b;border:0;width:48px;height:48px;font-size:18px}.control:disabled{opacity:.35}.progress-wrap{flex:1;min-width:40px}.progress{height:3px;background:#ffffff25;border-radius:4px;overflow:hidden}.progress>i{display:block;width:0;height:100%;background:var(--gold);transition:width .25s}.count{font:10px Arial,sans-serif;color:#9daab7;margin-top:8px;letter-spacing:1px}.toggle{background:none;border:0;color:#c5cbd0;font-size:11px;letter-spacing:1px;cursor:pointer;padding:8px}.hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:10px Arial,sans-serif;letter-spacing:2px;color:#ffffff99;z-index:4;white-space:nowrap}.end{position:absolute;inset:0;z-index:4;display:none;place-content:center;text-align:center;background:#03080ee8}.end.show{display:grid}.end h2{font-size:clamp(36px,8vw,72px);letter-spacing:5px;color:var(--gold);margin:0 0 12px}.end p{font:12px Arial,sans-serif;letter-spacing:3px;color:#c2cbd2}.end button{margin:20px auto 0;padding:12px 22px;background:#d7b477;border:0;color:#111;border-radius:3px;letter-spacing:2px;cursor:pointer}
-@media(max-width:600px){header{height:45px}.controls{gap:7px;padding-left:10px;padding-right:10px}.control{width:38px;height:38px}.control.primary{width:44px;height:44px}.toggle{font-size:9px;padding:5px}.content{padding-bottom:22px}.caption{min-height:4.2em}.ship{width:76vw}}
-
-/* CINEMATIC MODE: continuous camera movement and film framing */
-.stage{background:#020509}
-.backdrop{transform:scale(1.08);transform-origin:center;animation:cameraDrift 18s ease-in-out infinite alternate;transition:background 1.8s ease,filter 1.8s ease}
-@keyframes cameraDrift{0%{transform:scale(1.08) translate3d(-1.2%,.4%,0)}50%{transform:scale(1.17) translate3d(1.1%,-.5%,0)}100%{transform:scale(1.11) translate3d(-.5%,.7%,0)}}
-.backdrop.ocean .sun{animation:sunDrift 22s ease-in-out infinite alternate}
-@keyframes sunDrift{to{transform:translate(-28px,10px);opacity:.75}}
-.wave{animation:wave 5s ease-in-out infinite alternate}
-.wave.w2{animation-duration:7s}.wave.w3{animation-duration:6s}
-.tree{animation:treeSway 5s ease-in-out infinite alternate;transform-origin:bottom}
-.tree.t2{animation-delay:-2s}.tree.t3{animation-delay:-3.2s}
-@keyframes treeSway{from{rotate:-1deg}to{rotate:1.6deg}}
-.ship{animation:rock 2.5s ease-in-out infinite}
-.figure{animation:figureShift 3.2s ease-in-out infinite}
-@keyframes figureShift{0%,100%{translate:0 0}50%{translate:4px 0}}
-/* Film letterbox and subtle grain */
-.stage:before,.stage:after{content:"";position:absolute;left:0;right:0;height:clamp(18px,5vh,48px);background:#020305;z-index:6;pointer-events:none}
-.stage:before{top:0}.stage:after{bottom:0}
-.stage .vignette{z-index:2;background:radial-gradient(ellipse,transparent 25%,#0007 100%)}
-.content{opacity:0;pointer-events:none;transition:opacity .5s}
-.content.cc-visible{opacity:1;pointer-events:none}
-.caption{max-width:900px}
-.titlecard{z-index:8}
-.end{z-index:9}
-@media(max-width:600px){.stage:before,.stage:after{height:22px}}
-
-</style></head>
-<body><main class="app"><header><span>A CINEMATIC ANIMATED EXPERIENCE</span><b>PART I</b></header><section class="stage" id="stage"><div class="backdrop ocean" id="backdrop"><div class="sun" id="sun"></div><div class="horizon"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="ship" id="ship"></div><div class="land" id="land" style="display:none"></div><div class="tree t1" id="t1" style="display:none"></div><div class="tree t2" id="t2" style="display:none"></div><div class="tree t3" id="t3" style="display:none"></div><div class="cabin-shape" id="cabin" style="display:none"><div class="door"></div></div><div class="figure hidden" id="f1"></div><div class="figure hidden f2" id="f2"></div><div class="figure hidden f3" id="f3"></div><div class="glow" id="glow" style="display:none"></div><div class="rain"></div><div class="lightning" id="lightning"></div></div><div class="vignette"></div><div class="hint" id="hint">HEADPHONES RECOMMENDED · SOUND ON</div><div class="titlecard" id="titlecard"><div class="eyebrow">A SUSPENSE • MYSTERY • SURVIVAL STORY</div><h1>THE ISLAND</h1><p>PART ONE · THE LAST VOYAGE</p><button class="control primary" id="start" aria-label="Start story">▶</button><p style="font-size:10px;letter-spacing:2px">TAP TO WATCH</p><p style="font-size:10px;letter-spacing:1px;max-width:290px;line-height:1.5;color:#aab8c5">A continuous animated story with spoken narration and cinematic sound effects.</p></div><div class="content"><div class="chapter" id="chapter">CHAPTER 1 · THE LAST VOYAGE</div><div class="caption" id="caption">December 21st. Ethan Miller was finally heading home.</div><div class="speaker" id="speaker">NARRATOR</div></div><div class="end" id="end"><div><div class="eyebrow">END OF PART ONE</div><h2>FOUND YOU.</h2><p>THE ISLAND WILL RETURN…</p><button id="replay">WATCH AGAIN</button></div></div></section><footer class="controls"><button class="control" id="prev" aria-label="Previous scene">↶</button><button class="control primary" id="play" aria-label="Play or pause">▶</button><button class="control" id="next" aria-label="Next scene">↷</button><div class="progress-wrap"><div class="progress"><i id="bar"></i></div><div class="count" id="count">SCENE 1 / 32</div></div><button class="toggle" id="sound">SOUND ON</button><button class="toggle" id="captions">CC ON</button></footer></main>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#03070c;color:#f5f1e8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03070c}
+#app{height:100dvh;display:flex;flex-direction:column;background:#050a10}
+header{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#b9c3c9;font-size:10px;letter-spacing:3px;border-bottom:1px solid #ffffff18}
+header b{color:#d8b77c;font-weight:500}
+#frame{position:relative;flex:1;min-height:0;overflow:hidden;background:#07121b}
+svg{display:block;width:100%;height:100%;background:#07121b}
+.scene{transform-origin:50% 50%;animation:camera 12s ease-in-out infinite alternate}
+@keyframes camera{from{transform:scale(1.015) translate(-.3%,.2%)}to{transform:scale(1.09) translate(.4%,-.4%)}}
+#sceneLayer{transition:opacity .55s ease;opacity:1}
+#sceneLayer.fade{opacity:0}
+.sky{transition:fill 1s}.sea{animation:sea 7s ease-in-out infinite alternate;transform-origin:center}
+@keyframes sea{to{transform:translateX(18px) scaleY(1.035)}}
+.waveLine{fill:none;stroke:#b8dce2;stroke-width:3;opacity:.24;animation:wave 5s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(24px)}}
+.rainLine{stroke:#d9e8e9;stroke-width:2;opacity:.45;animation:rain .35s linear infinite}
+@keyframes rain{to{transform:translate(24px,60px)}}
+.lightning{opacity:0;animation:lightning 7s infinite}
+@keyframes lightning{0%,44%,47%,100%{opacity:0}45%,46%{opacity:.62}}
+.character{transform-box:fill-box;transform-origin:50% 100%}
+.walk{animation:walk .55s ease-in-out infinite alternate}
+@keyframes walk{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-4px)}}
+.breathe{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3px)}}
+.sway{animation:sway 3s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{to{transform:rotate(2deg)}}
+.flicker{animation:flicker 2.2s ease-in-out infinite}
+@keyframes flicker{50%{opacity:.35}}
+#filmShade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,#0009 100%)}
+#letterbox:before,#letterbox:after{content:"";position:absolute;left:0;right:0;height:clamp(14px,3.8vh,34px);background:#020407;z-index:3;pointer-events:none}
+#letterbox:before{top:0}#letterbox:after{bottom:0}
+#title,#ending{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#0a1722f2,#02060bf7);z-index:5;transition:opacity .8s}
+#title.hide{opacity:0;pointer-events:none}
+.kicker{font-size:10px;letter-spacing:6px;color:#d9b979;margin-bottom:18px}
+h1{font-family:Georgia,serif;font-size:clamp(46px,10vw,112px);font-weight:400;letter-spacing:.13em;margin:0;text-shadow:0 8px 40px #000}
+.sub{font-size:10px;letter-spacing:4px;color:#b9c5cc;margin-top:18px}
+#start,#replay{margin:30px auto 0;border:1px solid #d6b77d;background:#d6b77d;color:#10151a;padding:14px 28px;font-size:11px;letter-spacing:3px;cursor:pointer}
+#ending{display:none;background:#02060bea}#ending.show{display:grid}
+#ending h2{font:clamp(40px,8vw,82px) Georgia,serif;letter-spacing:.12em;color:#d9b979;margin:0}
+#controls{height:72px;flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#070c12;border-top:1px solid #ffffff18}
+button{font:inherit}
+.ctrl{width:39px;height:39px;border-radius:50%;border:1px solid #ffffff38;background:#111b26;color:#f4f0e8;font-size:16px;cursor:pointer}
+.ctrl.main{width:45px;height:45px;background:#d6b77d;color:#10151a;border:0}
+.ctrl:disabled{opacity:.35}
+#progressWrap{flex:1;min-width:30px}
+#progress{height:3px;background:#ffffff25;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:#d6b77d;transition:width .3s}
+#count{font-size:9px;letter-spacing:2px;color:#aab5bf;margin-top:7px}
+.toggle{border:0;background:none;color:#b9c4cc;font-size:10px;letter-spacing:1px;padding:8px;cursor:pointer}
+@media(max-width:520px){header{height:36px;font-size:8px;letter-spacing:2px}#controls{gap:6px;padding:7px 8px}.ctrl{width:35px;height:35px}.ctrl.main{width:41px;height:41px}.toggle{font-size:8px;padding:4px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><span>AN ORIGINAL SUSPENSE FILM</span><b>PART I</b></header>
+<section id="frame">
+<div id="letterbox"><svg id="movie" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated cinematic scenes from The Island">
+<defs>
+ <linearGradient id="oceanSky" x2="0" y2="1"><stop stop-color="#081521"/><stop offset=".62" stop-color="#314a56"/><stop offset="1" stop-color="#182e39"/></linearGradient>
+ <linearGradient id="stormSky" x2="0" y2="1"><stop stop-color="#101721"/><stop offset=".7" stop-color="#38434a"/><stop offset="1" stop-color="#14212a"/></linearGradient>
+ <linearGradient id="seaGrad" x2="0" y2="1"><stop stop-color="#315767"/><stop offset="1" stop-color="#071923"/></linearGradient>
+ <linearGradient id="sandGrad" x2="0" y2="1"><stop stop-color="#d5b68b"/><stop offset="1" stop-color="#94704f"/></linearGradient>
+ <linearGradient id="jungleGrad" x2="0" y2="1"><stop stop-color="#78927b"/><stop offset=".42" stop-color="#294d3c"/><stop offset="1" stop-color="#0b211c"/></linearGradient>
+ <linearGradient id="cabinGrad" x2="0" y2="1"><stop stop-color="#293b36"/><stop offset="1" stop-color="#0a1113"/></linearGradient>
+ <linearGradient id="wood" x2="1"><stop stop-color="#30241c"/><stop offset=".5" stop-color="#79563a"/><stop offset="1" stop-color="#30231b"/></linearGradient>
+ <radialGradient id="lantern"><stop stop-color="#fff3bc"/><stop offset=".2" stop-color="#f8c56d" stop-opacity=".85"/><stop offset="1" stop-color="#f8c56d" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<g id="sceneLayer"></g>
+</svg></div>
+<div id="filmShade"></div>
+<div id="title"><div><div class="kicker">SUSPENSE · MYSTERY · SURVIVAL</div><h1>THE ISLAND</h1><div class="sub">PART ONE · THE LAST VOYAGE</div><button id="start">BEGIN FILM</button></div></div>
+<div id="ending"><div><div class="kicker">END OF PART ONE</div><h2>FOUND YOU.</h2><div class="sub">TO BE CONTINUED</div><button id="replay">WATCH AGAIN</button></div></div>
+</section>
+<footer id="controls">
+<button class="ctrl" id="prev" aria-label="Previous scene">‹</button><button class="ctrl main" id="play" aria-label="Pause or play">Ⅱ</button><button class="ctrl" id="next" aria-label="Next scene">›</button>
+<div id="progressWrap"><div id="progress"><div id="bar"></div></div><div id="count">SHOT 01 / 30</div></div>
+<button class="toggle" id="sound">SOUND ON</button>
+</footer>
+</main>
 <script>
-const scenes = [
-['CHAPTER 1 · THE LAST VOYAGE','ocean','December 21st. Ethan Miller had been looking forward to this trip for months.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','ocean','He was 26 years old, and after almost a year working overseas, he was finally heading to another country to spend the holidays with his family.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','ocean','He had booked a passenger ship that would take him across the ocean. The journey was supposed to take four days.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','ocean','The ship was enormous. Three restaurants, hundreds of passengers, a swimming pool, a movie theater, and enough rooms to make getting lost surprisingly easy.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','ocean','Ethan spent most of the first day exploring, taking pictures of the ocean, and enjoying the fact that he had absolutely nothing to do. Everything was perfect.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','ocean','Until the third night.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','night','Ethan was sitting alone near the back of the ship when he noticed something strange. The ocean had gone completely dark.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','night','Not dark like nighttime. Dark like something was underneath the surface, blocking out the light.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','night','He leaned over the railing. Nothing. Just black water stretching endlessly into the distance.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','storm','Then the ship’s lights flickered. Once. Twice. And came back on.','NARRATOR'],
-['CHAPTER 1 · THE LAST VOYAGE','storm','Attention, passengers. We are experiencing some unexpected weather conditions. Please return to your cabins until further notice.','SHIP ANNOUNCEMENT'],
-['CHAPTER 1 · THE LAST VOYAGE','storm','Ethan looked toward the horizon. A massive wall of clouds was approaching. And it was moving fast.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','Within twenty minutes, the ship was rocking violently. People rushed through the hallways. Plates crashed in the restaurants. Thunder shook the windows.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','Ethan grabbed the railing as he made his way toward his cabin. Then came another announcement.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','All passengers, remain where you are. We are—','SHIP ANNOUNCEMENT'],
-['CHAPTER 2 · THE STORM','storm','Static. Silence. Then another voice came through. Please… stay inside.','MYSTERIOUS VOICE'],
-['CHAPTER 2 · THE STORM','storm','Ethan stopped. He was almost certain the voice wasn’t the captain’s.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','Suddenly, the ship tilted. A massive wave slammed against the side, sending water crashing across the deck. People screamed.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','Ethan grabbed a nearby doorframe, but something hit the ship again, harder than before. The lights went out.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','For a moment, there was nothing but darkness, wind, and the sound of water. Then Ethan heard someone shouting.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','ETHAN!','UNKNOWN PERSON'],
-['CHAPTER 2 · THE STORM','storm','He turned. There was a figure standing at the end of the hallway. He couldn’t make out their face.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','WHO IS THAT?','ETHAN'],
-['CHAPTER 2 · THE STORM','storm','The figure didn’t answer. Instead, it slowly raised one arm and pointed behind him.','NARRATOR'],
-['CHAPTER 2 · THE STORM','storm','Ethan turned. A wall of water was rushing toward him. And then… everything went black.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','Ethan woke up to the sound of birds. His eyes opened slowly. Sunlight. Warm sand. Waves gently rolling onto a beach.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','For a few seconds, he couldn’t remember where he was. Then everything came rushing back: the storm, the ship, the darkness.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','He sat up quickly. Hello?','ETHAN'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','No answer. He was lying on a beach surrounded by thick green jungle. Palm trees stretched high above him, and strange flowers grew between the rocks.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','His clothes were soaked, his shoes were missing, and his phone was nowhere to be found. But something was wrong.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','He couldn’t see the ship. He couldn’t see any other passengers. He couldn’t even see another piece of land. Just ocean.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','beach','He stood up and walked along the beach, shouting for help. HELLO? IS ANYONE HERE?','ETHAN'],
-['CHAPTER 3 · SOMEWHERE ELSE','jungle','Nothing. After nearly an hour, he spotted something between the trees. A piece of blue fabric caught on a branch.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','jungle','He approached it and pulled it free. He recognized the material immediately. It was from the ship.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','jungle','But there was something written on it in black marker. DON’T GO INTO THE WOODS AFTER DARK.','NARRATOR'],
-['CHAPTER 3 · SOMEWHERE ELSE','jungle','Ethan stared at the words. Who had written that? And more importantly… why?','NARRATOR'],
-['CHAPTER 4 · THE CABIN','jungle','By the afternoon, Ethan had explored a small section of the island. He found a freshwater stream, some fallen coconuts, and an old wooden structure hidden behind the trees.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','jungle','It was a cabin. Or at least, it used to be. The roof was partly collapsed, the windows were broken, and vines had grown over most of the walls.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','But the strangest thing was the front door. It was completely new. The rest of the cabin looked abandoned for decades, but the door looked freshly painted.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','Ethan approached cautiously. There was a small metal number attached to it. He tried the handle. Locked.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','He looked through a crack in the wood. Inside, he could see a table, a chair, and something that looked like a radio.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','Then he noticed a photograph on the table. It showed a group of people standing on the very beach where he’d woken up. There were eight of them.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','Ethan stepped back. He hadn’t seen a single person since arriving. So who were they? And why was their photograph inside an abandoned cabin?','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','He turned to leave. And stopped. There were footprints in the sand outside the cabin. Fresh footprints.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','They led from the jungle straight to the door. But there was something even stranger. They were barefoot. And they were leading away from the cabin, too.','NARRATOR'],
-['CHAPTER 4 · THE CABIN','cabin','Except Ethan hadn’t heard anyone arrive.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','That afternoon, Ethan continued searching the island. He needed food, shelter, and most importantly, a way to contact someone.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','While searching near the cliffs, he noticed something strange. Smoke. Not far away, a thin line of smoke was rising above the trees.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','Someone had started a fire. Ethan immediately began running toward it. HELLO! IS ANYONE THERE?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','He pushed through the thick vegetation until he reached a small clearing. There was a fire burning in the middle.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','Beside it sat a metal pot, a half-empty water bottle, and a pair of shoes. Someone had been there recently.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','EITHER OF YOU HERE?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','Nothing. Then he noticed something carved into a nearby tree. Three words. YOU ARE NOT ALONE.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','Underneath the words was something else. A small arrow pointing toward the jungle. He followed it.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','jungle','And that’s when he heard it. A phone ringing.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','He followed the sound until he reached a small wooden building almost completely covered in vines. The ringing was coming from inside.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','He opened the door. On a dusty table sat a phone. It was ringing. Ethan picked it up. Hello?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','For several seconds, there was nothing. Then a man whispered: Where are you?','PHONE CALLER'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','I’m on an island! My ship sank! Who is this?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','The man didn’t answer. Instead, he asked: Are you alone?','PHONE CALLER'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','Ethan looked around. Yes. I think so.','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','The man suddenly sounded terrified. Listen to me very carefully. You need to get away from the beach before sunset.','PHONE CALLER'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','Why?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','Because they come out when it gets dark.','PHONE CALLER'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','Ethan felt his stomach tighten. Who comes out?','ETHAN'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','The phone went silent. Then the man whispered: Whatever you do, don’t let them see you.','PHONE CALLER'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','The call ended. Ethan stared at the phone. Then he heard a noise outside. Footsteps. Slowly walking around the building.','NARRATOR'],
-['CHAPTER 5 · SOMEONE IS HERE','cabin','He backed away from the door. Someone was outside. And whoever it was… was dragging something across the ground.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Ethan waited several minutes before looking outside. Nobody. But the footprints in the dirt were unmistakable. Someone had been standing right outside the door.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','He decided he wasn’t spending another night on the beach. He returned to the cabin and barricaded the door with a wooden table.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','He found an old flashlight and a few canned food supplies. For the first time since waking up, he felt like he might actually survive.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Then, just as the sun began to disappear, he noticed something through the window. A light. Across the island.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','It flashed once. Then twice. Then three times. Ethan grabbed the flashlight and switched it on. He flashed it back.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','The light across the island immediately disappeared. He waited. Nothing.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Then his eyes adjusted to the darkness. There was someone standing in the clearing. Just outside the cabin.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Ethan couldn’t see their face. But he could see that they were holding something. A piece of paper.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','The person slowly raised it. Even from a distance, Ethan could make out the writing. GET OUT OF THE CABIN.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','He stepped backward. Then another light appeared. Behind the person. And another. And another.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','There were people standing between the trees. Dozens of them. All perfectly still. All facing the cabin.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Ethan turned off his flashlight. The clearing went completely dark. He waited. Five seconds. Ten.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Then he heard a knock. Not on the front door. On the window behind him.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','He slowly turned. A face was pressed against the glass. And it was someone he recognized.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','It was a passenger from his ship. A woman he’d seen at dinner before the storm.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Ethan rushed toward the window. HOW DID YOU GET HERE?','ETHAN'],
-['CHAPTER 6 · THE WARNING','night','She didn’t answer. Instead, she held up a finger to her lips. Then she pointed behind him.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','Ethan turned around. The cabin door was slowly opening. He hadn’t touched it.','NARRATOR'],
-['CHAPTER 6 · THE WARNING','night','And from the darkness outside came a voice. Found you.','UNKNOWN VOICE']
+const shots=[
+{chapter:1,kind:'ship',cam:'wide',action:'deck',duration:6500},
+{chapter:1,kind:'ship',cam:'medium',action:'ethan-rail',duration:6500},
+{chapter:1,kind:'ship',cam:'close',action:'ethan-looking',duration:5000},
+{chapter:1,kind:'ocean',cam:'wide',action:'black-water',duration:5500},
+{chapter:1,kind:'ship',cam:'low',action:'lights-flicker',duration:5000},
+{chapter:1,kind:'storm',cam:'wide',action:'cloud-wall',duration:5500},
+{chapter:2,kind:'storm',cam:'wide',action:'ship-rocking',duration:6500},
+{chapter:2,kind:'storm',cam:'deck',action:'ethan-stumbles',duration:5500},
+{chapter:2,kind:'storm',cam:'hall',action:'hallway',duration:5500},
+{chapter:2,kind:'storm',cam:'low',action:'wave-hits',duration:6500},
+{chapter:2,kind:'storm',cam:'dark',action:'silhouette',duration:5500},
+{chapter:2,kind:'storm',cam:'close',action:'ethan-turns',duration:4500},
+{chapter:2,kind:'storm',cam:'wide',action:'water-wall',duration:5500},
+{chapter:3,kind:'beach',cam:'wide',action:'shoreline',duration:6500},
+{chapter:3,kind:'beach',cam:'close',action:'ethan-wakes',duration:6000},
+{chapter:3,kind:'beach',cam:'medium',action:'ethan-searches',duration:5500},
+{chapter:3,kind:'beach',cam:'wide',action:'empty-horizon',duration:5500},
+{chapter:3,kind:'jungle',cam:'medium',action:'blue-fabric',duration:6000},
+{chapter:4,kind:'jungle',cam:'wide',action:'cabin-reveal',duration:6500},
+{chapter:4,kind:'cabin',cam:'medium',action:'new-door',duration:5500},
+{chapter:4,kind:'cabin',cam:'interior',action:'photograph',duration:6000},
+{chapter:4,kind:'cabin',cam:'ground',action:'footprints',duration:5500},
+{chapter:5,kind:'jungle',cam:'wide',action:'smoke',duration:5500},
+{chapter:5,kind:'jungle',cam:'clearing',action:'fire-camp',duration:6500},
+{chapter:5,kind:'jungle',cam:'tree',action:'warning-tree',duration:5500},
+{chapter:5,kind:'cabin',cam:'interior',action:'ringing-phone',duration:6500},
+{chapter:5,kind:'cabin',cam:'close',action:'phone-call',duration:6500},
+{chapter:5,kind:'cabin',cam:'door',action:'outside-steps',duration:5500},
+{chapter:6,kind:'cabin',cam:'interior',action:'barricade',duration:6000},
+{chapter:6,kind:'night',cam:'wide',action:'distant-light',duration:5500},
+{chapter:6,kind:'night',cam:'window',action:'warning-paper',duration:6000},
+{chapter:6,kind:'night',cam:'wide',action:'crowd',duration:6500},
+{chapter:6,kind:'night',cam:'interior',action:'face-window',duration:6000},
+{chapter:6,kind:'night',cam:'close',action:'woman-reveal',duration:5500},
+{chapter:6,kind:'night',cam:'door',action:'door-opens',duration:6000},
+{chapter:6,kind:'night',cam:'black',action:'found-you',duration:5500}
 ];
-let index=0,playing=false,muted=false,showCaptions=false,timer=null,audioCtx=null,ambience=null;
-const $=id=>document.getElementById(id);const backdrop=$('backdrop');
-function visual(theme){backdrop.className='backdrop '+theme;$('ship').style.display=['ocean','storm','night'].includes(theme)&&index<26?'block':'none';$('land').style.display=['beach','jungle','cabin'].includes(theme)?'block':'none';['t1','t2','t3'].forEach(id=>$(id).style.display=['beach','jungle','cabin','night'].includes(theme)?'block':'none');$('cabin').style.display=['cabin','night'].includes(theme)?'block':'none';$('f1').classList.toggle('hidden',!(theme==='night'&&index>84));$('f2').classList.toggle('hidden',!(theme==='night'&&index>91));$('f3').classList.toggle('hidden',!(theme==='night'&&index>91));$('glow').style.display=theme==='night'?'block':'none';$('sun').style.display=theme==='night'?'none':'block';}
-function render(){const s=scenes[index];$('chapter').textContent=s[0];$('caption').textContent=showCaptions?s[2]:'';$('speaker').textContent=s[3];$('count').textContent=`SCENE ${index+1} / ${scenes.length}`;$('bar').style.width=((index+1)/scenes.length*100)+'%';visual(s[1]);$('prev').disabled=index===0;$('next').disabled=index===scenes.length-1;}
-function initAudio(){try{const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return; if(!audioCtx)audioCtx=new AudioContextClass();if(audioCtx.state==='suspended'){const resumeResult=audioCtx.resume();if(resumeResult&&resumeResult.catch)resumeResult.catch(()=>{});}}catch(err){console.warn('Audio effects unavailable in this preview:',err);audioCtx=null;}}
-function tone(freq,duration,type='sine',volume=.06,when=0){if(muted||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime+when);g.gain.setValueAtTime(volume,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+when+duration);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+duration);}
-function effect(){if(muted)return;const theme=scenes[index][1],line=scenes[index][2].toLowerCase();if(theme==='storm'){tone(48,1.3,'sawtooth',.09);if(Math.random()>.5){setTimeout(()=>{$('lightning').classList.remove('flash');void $('lightning').offsetWidth;$('lightning').classList.add('flash')},180);tone(65,1.8,'triangle',.11,.1)}}else if(line.includes('ring')){[0,.45,.9].forEach(t=>{tone(880,.23,'sine',.09,t);tone(660,.23,'sine',.07,t+.23)})}else if(line.includes('knock')){[0,.35].forEach(t=>tone(90,.12,'triangle',.14,t))}else if(line.includes('footsteps')){[0,.32,.64].forEach(t=>tone(75,.1,'triangle',.06,t))}else if(line.includes('thunder'))tone(42,1.5,'sawtooth',.08);else if(theme==='night'&&line.includes('found you'))tone(110,1.1,'sawtooth',.12);}
-function speak(){if(!('speechSynthesis'in window)||muted)return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes[index][2]);const voices=speechSynthesis.getVoices();const english=voices.filter(v=>/^en/i.test(v.lang));if(english.length)u.voice=english.find(v=>/male|david|daniel|guy|mark|alex/i.test(v.name))||english[0];u.rate=.91;u.pitch=scenes[index][3]==='PHONE CALLER'?.78:scenes[index][3]==='ETHAN'?1.02:scenes[index][3]==='UNKNOWN VOICE'?.68:scenes[index][3]==='MYSTERIOUS VOICE'?.75:0.92;u.volume=.95;speechSynthesis.speak(u);}
-function stop(){if(timer)clearTimeout(timer);timer=null;if('speechSynthesis'in window)speechSynthesis.cancel();playing=false;$('play').textContent='▶';}
-function advance(){if(index<scenes.length-1){index++;render();if(playing)playScene()}else{stop();$('end').classList.add('show')}}
-function playScene(){if(!playing)return;render();initAudio();try{effect();speak();}catch(err){console.warn('Optional audio feature unavailable:',err);}const wordCount=scenes[index][2].split(/\s+/).length;const duration=Math.max(4500,wordCount/2.15*1000+1400);timer=setTimeout(advance,duration);$('play').textContent='Ⅱ';}
-function start(){$('titlecard').classList.add('hide');$('hint').style.display='none';$('end').classList.remove('show');if(!playing){playing=true;initAudio();playScene()}}
-$('start').onclick=()=>start();$('play').onclick=()=>{if(playing)stop();else start()};$('next').onclick=()=>{stop();if(index<scenes.length-1){index++;render();start()}};$('prev').onclick=()=>{stop();index=Math.max(0,index-1);render();start()};$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'SOUND OFF':'SOUND ON';if(muted&&'speechSynthesis'in window)speechSynthesis.cancel();else if(playing)speak()};$('captions').textContent='CC OFF';$('captions').onclick=()=>{showCaptions=!showCaptions;$('captions').textContent=showCaptions?'CC ON':'CC OFF';$('stage').querySelector('.content').classList.toggle('cc-visible',showCaptions);render()};$('replay').onclick=()=>{stop();index=0;$('end').classList.remove('show');start()};$('stage').querySelector('.content').classList.remove('cc-visible');render();if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
-</script></body></html>
+const layer=document.getElementById('sceneLayer');
+let i=0,playing=false,muted=false,timer=null,ctx=null,ambienceNodes=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s);
+function el(tag,attrs={},children=''){return '<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+String(v).replace(/"/g,'&quot;')+'"').join(' ')+'>'+children+'</'+tag+'>'}
+function rect(x,y,w,h,fill,rx=0,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" '+extra+'/>'}
+function circle(x,y,r,fill,extra=''){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>'}
+function path(d,fill,extra=''){return '<path d="'+d+'" fill="'+fill+'" '+extra+'/>'}
+function line(x1,y1,x2,y2,stroke,w=2,extra=''){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>'}
+function person(x,y,scale=1,opts={}){
+ const skin=opts.skin||'#bd896b',hair=opts.hair||'#38251f',shirt=opts.shirt||'#526b76',pants=opts.pants||'#202b34',pose=opts.pose||'stand',female=!!opts.female;
+ let arms=pose==='run'?'<path d="M-13 -65 L-34 -43 L-43 -22" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M13 -65 L32 -81 L43 -70" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':pose==='point'?'<path d="M-13 -65 L-31 -43 L-36 -23 M13 -65 L39 -84 L72 -91" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':pose==='kneel'?'<path d="M-12 -65 L-31 -45 L-43 -18 M13 -65 L35 -48 L45 -24" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':'<path d="M-13 -65 L-28 -38 L-25 -9 M13 -65 L28 -39 L24 -9" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>';
+ let legs=pose==='run'?'<path d="M-8 -31 L-25 -5 L-45 0 M8 -31 L28 -12 L46 -27" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>':pose==='kneel'?'<path d="M-8 -31 L-15 -8 L-36 -6 M8 -31 L22 -10 L43 -10" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>':'<path d="M-8 -32 L-11 0 M8 -32 L12 0" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>';
+ const face='<ellipse cx="0" cy="-91" rx="18" ry="22" fill="'+skin+'"/><path d="M-18 -98 Q-15 -121 4 -115 Q21 -112 18 -94 Q8 -104 0 -104 Q-10 -102 -18 -98" fill="'+hair+'"/><path d="M-13 -91 Q-9 -94 -5 -91 M5 -91 Q9 -94 13 -91" stroke="#38231d" stroke-width="2" fill="none"/><path d="M-5 -81 Q0 -78 5 -81" stroke="#784c43" stroke-width="1.5" fill="none"/>';
+ return '<g class="character '+(pose==='run'?'walk':'breathe')+'" transform="translate('+x+' '+y+') scale('+scale+')">'+legs+'<path d="M-15 -76 Q0 -83 15 -76 L19 -35 Q0 -27 -19 -35Z" fill="'+shirt+'" stroke="#101b20" stroke-width="2"/>'+arms+face+'<path d="M-18 -35 L-27 -30 M18 -35 L27 -30" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/><path d="M-16 0 L-5 0 M7 0 L21 0" stroke="#141a20" stroke-width="7" stroke-linecap="round"/></g>';
+}
+function tree(x,y,s=1){return '<g class="sway" transform="translate('+x+' '+y+') scale('+s+')">'+path('M-8 0 Q-3 -90 -10 -165 L9 -165 Q3 -75 11 0','#30281d')+path('M0 -180 C-70 -205 -75 -270 -30 -283 C-35 -335 35 -340 42 -292 C92 -270 67 -210 0 -180','#183e2d')+path('M0 -222 C-55 -260 -18 -315 14 -306 C60 -318 75 -260 30 -228','#28553b')+'</g>'}
+function waves(){let s='';for(let n=0;n<11;n++){let y=400+n*28;s+=path('M0 '+y+' Q130 '+(y-20)+' 260 '+y+' T520 '+y+' T780 '+y+' T1040 '+y+' T1300 '+y,'none','stroke="#a6cdd2" stroke-width="3" opacity="'+(.12+n*.012)+'" class="waveLine"')}return s}
+function ship(){return '<g class="ship" transform="translate(0 10)">'+path('M160 354 L1110 354 L1025 510 Q660 560 250 510Z','#202f39','stroke="#b7c1bd" stroke-width="5"')+rect(300,276,620,78,'#d7d9d3',5)+rect(350,248,520,30,'#aeb9b8',4)+rect(430,218,360,32,'#d8d9d2',3)+rect(575,185,115,34,'#c7ceca',2)+rect(610,146,34,40,'#293943',2)+Array.from({length:13},(_,n)=>rect(330+n*43,293,20,20,'#203c49',2)).join('')+Array.from({length:8},(_,n)=>rect(370+n*54,255,28,20,'#344e5b',2)).join('')+line(250,360,1020,360,'#f1e6d1',4)+'</g>'}
+function cabin(x=650,y=460,scale=1){return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+path('M-185 -150 L0 -270 L185 -150Z','#33251d','stroke="#171512" stroke-width="9"')+rect(-160,-154,320,165,'url(#wood)',5,'stroke="#201912" stroke-width="8"')+rect(-34,-122,68,132,'#171714',2,'stroke="#201912" stroke-width="7"')+rect(-127,-112,48,54,'#192a30',1,'stroke="#1a1511" stroke-width="8"')+rect(80,-112,48,54,'#192a30',1,'stroke="#1a1511" stroke-width="8"')+rect(-11,-68,12,12,'#d7b778',6)+'</g>'}
+function sky(kind){if(kind==='storm')return rect(0,0,1280,720,'url(#stormSky)')+path('M0 170 Q140 70 290 150 Q410 25 560 130 Q690 45 820 130 Q1000 20 1280 150 L1280 310 L0 310Z','#222d36')+path('M0 235 Q220 110 430 230 Q620 120 820 215 Q1040 105 1280 225 L1280 330 L0 330Z','#303b43')+path('M0 0 L1280 0 L1280 720 L0 720Z','none','class="lightning" fill="#e6f4ff"'):kind==='night'?rect(0,0,1280,720,'#050a14')+Array.from({length:55},(_,n)=>circle((n*197)%1280,(n*83)%280,1.7,'#c8d8df','opacity=".55"')).join('')+circle(1030,125,48,'#d6d5c6','opacity=".18"'):kind==='beach'?rect(0,0,1280,720,'#9bb6b0')+circle(1010,135,58,'#f3d9a8','opacity=".8"'):kind==='jungle'?rect(0,0,1280,720,'url(#jungleGrad)'):kind==='cabin'?rect(0,0,1280,720,'url(#cabinGrad)'):rect(0,0,1280,720,'url(#oceanSky)')}
+function renderArt(s){
+ let a=sky(s.kind),cam=s.cam,act=s.action;
+ if(['ship','storm','ocean'].includes(s.kind)){
+   a+=rect(0,355,1280,365,'url(#seaGrad)')+waves();
+   if(s.kind!=='ocean')a+=ship();
+   if(act==='black-water')a+=path('M0 410 Q200 380 400 410 T800 410 T1280 410 L1280 520 Q900 495 640 520 Q300 490 0 530Z','#030b12','opacity=".92"')+circle(720,460,100,'#000','opacity=".2" filter="url(#soft)"');
+   if(act==='cloud-wall')a+=path('M650 0 Q740 90 860 65 Q1000 5 1120 100 Q1210 100 1280 55 L1280 360 L650 360Z','#111b25','opacity=".95"');
+   if(act==='lights-flicker')a+=Array.from({length:8},(_,n)=>circle(380+n*72,265,8,'#fff1c1','class="flicker"')).join('');
+   if(act==='ethan-rail'||act==='ethan-looking'||act==='ethan-stumbles'||act==='ethan-turns')a+=line(80,400,1200,400,'#d7d3c7',7)+person(act==='ethan-stumbles'?610:640,515,1.3,{shirt:'#4d6571',hair:'#33251f',pose:act==='ethan-stumbles'?'run':'stand'});
+   if(act==='hallway')a+=rect(0,0,1280,720,'#10171d')+path('M0 0 L410 200 L410 720 L0 720Z','#28343a')+path('M1280 0 L870 200 L870 720 L1280 720Z','#1b272d')+path('M410 200 L870 200 L1000 720 L280 720Z','#35434a')+person(650,600,1.15,{shirt:'#455e68'});
+   if(act==='silhouette')a+=person(990,610,1.7,{shirt:'#080d12',skin:'#080d12',hair:'#080d12'})+circle(990,485,28,'#080d12');
+   if(act==='wave-hits'||act==='water-wall')a+=path('M0 330 Q160 170 320 320 Q480 120 640 310 Q800 120 960 300 Q1120 150 1280 300 L1280 720 L0 720Z','#c0d7d5','opacity=".65"')+path('M0 395 Q180 260 360 390 Q540 245 720 380 Q900 250 1080 390 L1280 340 L1280 720 L0 720Z','#1a586b','opacity=".85"');
+   if(s.kind==='storm')for(let n=0;n<45;n++)a+=line((n*71)%1300,((n*97)%650)-30,(n*71)%1300-35,((n*97)%650)+35,'#cbdadd',2,'opacity=".36"');
+ }else if(s.kind==='beach'){
+   a+=rect(0,355,1280,150,'#2b6874')+waves()+path('M0 480 Q240 425 470 475 Q800 420 1280 470 L1280 720 L0 720Z','url(#sandGrad)');
+   a+=tree(130,470,.85)+tree(1120,465,1.05)+tree(1000,460,.72);
+   if(act==='shoreline')a+=path('M0 515 Q180 480 340 520 T680 510 T1020 510 T1280 505','none','stroke="#e8e1c9" stroke-width="12" opacity=".8"');
+   if(act==='ethan-wakes')a+=person(600,600,1.65,{pose:'kneel',shirt:'#536c75'})+path('M500 602 Q600 570 700 605','none','stroke="#b38a64" stroke-width="12"');
+   if(act==='ethan-searches')a+=person(650,620,1.6,{pose:'walk',shirt:'#526a73'});
+   if(act==='empty-horizon')a+=person(640,610,1.2,{shirt:'#526a73'})+path('M0 370 L1280 370','none','stroke="#d8e3dc" stroke-width="2" opacity=".3"');
+ }else if(s.kind==='jungle'){
+   a+=path('M0 480 Q240 410 420 500 Q760 390 930 490 Q1120 420 1280 470 L1280 720 L0 720Z','#102b21');
+   for(let n=0;n<11;n++)a+=tree(n*132-40,520,(.65+(n%3)*.22));
+   if(act==='blue-fabric')a+=person(670,620,1.4,{shirt:'#526b75'})+path('M780 310 Q850 300 865 350 L840 380 Q800 350 780 370Z','#2676a8','stroke="#b8d2dc" stroke-width="4"');
+   if(act==='cabin-reveal')a+=cabin(680,570,.92)+person(420,610,1.25,{shirt:'#536b75'});
+   if(act==='smoke')a+=path('M880 380 Q830 300 900 250 Q850 180 930 130 Q900 70 970 30','none','stroke="#d4d0c3" stroke-width="24" opacity=".25" filter="url(#soft)')+person(500,620,1.2,{shirt:'#526b75',pose:'run'});
+   if(act==='fire-camp')a+=circle(690,600,95,'url(#lantern)')+path('M650 630 Q620 560 680 530 Q660 590 710 560 Q730 615 690 640Z','#ef9d45')+line(620,640,760,620,'#493528',12)+rect(820,575,85,55,'#8b8b79',7)+person(470,620,1.25,{shirt:'#526b75'});
+   if(act==='warning-tree')a+=person(480,620,1.3,{shirt:'#526b75'})+path('M740 250 Q900 220 920 470','none','stroke="#d6b778" stroke-width="3" opacity=".5"');
+ }else if(s.kind==='cabin'){
+   a+=rect(0,0,1280,720,'#111b1b')+rect(90,60,1100,660,'#26322c')+rect(120,90,1040,630,'url(#wood)')+Array.from({length:12},(_,n)=>line(140+n*90,90,140+n*90,720,'#171a16',5,'opacity=".38"')).join('');
+   if(act==='new-door'||act==='outside-steps')a+=cabin(650,600,1.45)+person(370,630,1.25,{shirt:'#526b75'});
+   if(act==='photograph')a+=rect(480,340,330,210,'#d8d1bd',4,'transform="rotate(-4 645 445)"')+rect(495,355,300,155,'#354a48',2)+Array.from({length:8},(_,n)=>person(530+(n%4)*65,490-Math.floor(n/4)*30,.32,{shirt:n%2?'#687c79':'#9a735e'})).join('')+rect(610,560,130,8,'#d6b77c');
+   if(act==='footprints')a+=rect(0,450,1280,270,'#8a6c4e')+Array.from({length:7},(_,n)=>'<ellipse cx="'+(450+n*54)+'" cy="'+(570-n*26)+'" rx="13" ry="25" fill="#32271f" transform="rotate(-18 '+(450+n*54)+' '+(570-n*26)+')"/>').join('')+person(880,620,1.3,{shirt:'#526b75'});
+   if(act==='ringing-phone'||act==='phone-call')a+=rect(480,440,340,35,'#5e422c',5)+rect(590,360,65,90,'#111a20',9,'stroke="#89989b" stroke-width="4"')+circle(622,380,5,'#b3c5c6')+person(900,620,1.5,{shirt:'#526b75',pose:'point'});
+   if(act==='barricade')a+=cabin(650,610,1.25)+rect(430,560,400,38,'#64452d',4,'transform="rotate(-9 630 580)"')+person(880,620,1.3,{shirt:'#526b75'});
+   if(act==='outside-steps')a+=Array.from({length:5},(_,n)=>'<ellipse cx="'+(720+n*38)+'" cy="'+(580-n*24)+'" rx="14" ry="24" fill="#161c19"/>').join('');
+ }else if(s.kind==='night'){
+   a+=rect(0,0,1280,720,'#070d17')+path('M0 500 Q220 380 410 490 Q700 380 880 500 Q1090 400 1280 480 L1280 720 L0 720Z','#101d19');
+   for(let n=0;n<12;n++)a+=tree(n*120-20,590,.72+(n%3)*.14);
+   if(act==='distant-light')a+=circle(970,360,110,'url(#lantern)')+circle(970,360,12,'#f7d88e','class="flicker"')+person(590,640,1.3,{shirt:'#526b75'});
+   if(act==='warning-paper')a+=cabin(650,610,1.18)+person(650,610,1.5,{shirt:'#080f13',skin:'#9e765f'})+rect(705,310,130,95,'#eee8d5',3,'transform="rotate(-4 770 360)"')+line(730,340,810,340,'#34302a',3)+line(730,360,800,360,'#34302a',3);
+   if(act==='crowd')a+=cabin(650,610,1.12)+Array.from({length:24},(_,n)=>person(70+n*50,600-(n%3)*38,.8,{shirt:'#080e12',skin:'#161c1d',hair:'#080e12'})).join('')+Array.from({length:24},(_,n)=>circle(70+n*50,485-(n%3)*38,12,'#111a1b')).join('');
+   if(act==='face-window')a+=rect(0,0,1280,720,'#101a1b')+rect(650,130,360,360,'#172a32',4,'stroke="#b18b5d" stroke-width="14"')+person(825,490,1.5,{shirt:'#526b75'});
+   if(act==='woman-reveal')a+=rect(0,0,1280,720,'#111b1e')+rect(670,80,330,430,'#162a31',3,'stroke="#98764f" stroke-width="12"')+person(835,510,1.7,{female:true,skin:'#d3a184',hair:'#4b3027',shirt:'#7c6661',pants:'#252b30'})+person(450,620,1.5,{shirt:'#526b75'});
+   if(act==='door-opens')a+=cabin(650,610,1.2)+path('M690 460 L835 420 L840 600 L690 620Z','#05090b')+person(450,620,1.35,{shirt:'#526b75'});
+   if(act==='found-you')a+=rect(0,0,1280,720,'#010205')+circle(640,360,230,'#080b10','opacity=".25" filter="url(#soft)"');
+ }
+ // Camera variation: cinematic framing changes the composition.
+ if(cam==='close')a+='<rect x="0" y="0" width="1280" height="720" fill="none" stroke="#000" stroke-width="3"/>';
+ if(cam==='wide')a+='<rect x="0" y="0" width="1280" height="720" fill="none" stroke="#000" stroke-width="1"/>';
+ if(act==='found-you')a+='<text x="640" y="390" fill="#d7b77d" text-anchor="middle" font-family="Georgia" font-size="54" letter-spacing="12" opacity=".92">FOUND YOU.</text>';
+ return '<g class="scene">'+a+'</g>';
+}
+function draw(){
+ const s=shots[i];layer.classList.add('fade');
+ setTimeout(()=>{layer.innerHTML=renderArt(s);layer.classList.remove('fade')},180);
+ $('count').textContent='SHOT '+String(i+1).padStart(2,'0')+' / '+String(shots.length).padStart(2,'0');
+ $('bar').style.width=((i+1)/shots.length*100)+'%';
+ $('prev').disabled=i===0;$('next').disabled=i===shots.length-1;
+}
+function audioStart(){
+ if(muted)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
+ if(!ambienceNodes.length){const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type='sine';osc.frequency.value=48;filter.type='lowpass';filter.frequency.value=110;gain.gain.value=.018;osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start();ambienceNodes=[osc,gain,filter];}
+ }catch(e){console.log('Audio unavailable',e)}
+}
+function soundEffect(){
+ if(muted||!ctx)return;
+ const s=shots[i],a=s.action;
+ const tone=(freq,dur,vol,type='sine',delay=0)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime+delay);g.gain.setValueAtTime(vol,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+delay+dur);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+dur)};
+ if(s.kind==='storm'){tone(48,1.5,.07,'sawtooth');if(i%3===0)tone(62,2,.09,'triangle',.2)}
+ if(a==='ringing-phone'){[0,.55,1.1].forEach(t=>{tone(880,.2,.08,'sine',t);tone(660,.2,.07,'sine',t+.22)})}
+ if(a==='fire-camp'){tone(130,.4,.04,'triangle')}
+ if(a==='outside-steps'){[0,.38,.76].forEach(t=>tone(68,.13,.09,'triangle',t))}
+ if(a==='door-opens'){tone(75,1.3,.07,'sawtooth')}
+ if(a==='found-you'){tone(55,2,.12,'sawtooth')}
+}
+function stop(){if(timer)clearTimeout(timer);timer=null;playing=false;$('play').textContent='▶'}
+function step(){if(!playing)return;draw();audioStart();soundEffect();timer=setTimeout(()=>{if(i<shots.length-1){i++;step()}else{stop();$('ending').classList.add('show')}},shots[i].duration)}
+function begin(){ $('title').classList.add('hide');$('ending').classList.remove('show');if(!playing){playing=true;audioStart();step()}}
+$('start').onclick=begin;$('play').onclick=()=>{if(playing)stop();else begin()};
+$('next').onclick=()=>{stop();if(i<shots.length-1)i++;draw();begin()};
+$('prev').onclick=()=>{stop();i=Math.max(0,i-1);draw();begin()};
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'SOUND OFF':'SOUND ON';if(muted&&ambienceNodes.length){try{ambienceNodes[1].gain.value=0}catch(e){}}else if(ambienceNodes.length){try{ambienceNodes[1].gain.value=.018}catch(e){}}};
+$('replay').onclick=()=>{stop();i=0;draw();begin()};
+draw();
+</script>
+</body></html>
