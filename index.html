@@ -18,6 +18,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x07121b);scene.f
 const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;$('stage').appendChild(renderer.domElement);
 scene.add(camera);
+const mat=(color,rough=.82,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 const firstPersonHands=new THREE.Group();camera.add(firstPersonHands);
 const sleeveMat=mat(0x344653),skinMat=mat(0xb98164),handRigs=[];
 function makeHand(side){const rig=new THREE.Group();rig.position.set(side*.36,-.48,-.62);firstPersonHands.add(rig);const arm=new THREE.Mesh(new THREE.CylinderGeometry(.075,.105,.52,12),sleeveMat);arm.position.y=-.12;arm.rotation.z=side*.16;rig.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),skinMat);hand.position.y=-.39;rig.add(hand);for(let f=0;f<4;f++){const finger=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,.12,8),skinMat);finger.position.set((f-1.5)*.045,-.49,-.01);finger.rotation.z=(f-1.5)*-.13;rig.add(finger)}handRigs.push({rig,side,home:rig.position.clone()})}
@@ -26,7 +27,7 @@ function actionPose(t){const s=shots[current],cap=s.caption.toLowerCase();let re
 scene.add(new THREE.HemisphereLight(0x9eb7c9,0x211912,1.15));
 const sun=new THREE.DirectionalLight(0xffdfb1,2.1);sun.position.set(-7,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const fill=new THREE.PointLight(0x9bb7c8,.35,35);fill.position.set(0,4,4);scene.add(fill);
-const mat=(color,rough=.82,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+
 const M={wood:mat(0x553b2a),wood2:mat(0x77563a),darkwood:mat(0x2d2119),metal:mat(0x46525a,.42,.7),steel:mat(0x849095,.35,.72),cream:mat(0xb9b5a8),cloth:mat(0x59666b),blue:mat(0x354c5c),skin:mat(0xb98164),hair:mat(0x30231e),black:mat(0x101419),glass:mat(0x203b49,.22,.35),leaf:mat(0x254b34),leaf2:mat(0x416344),sand:mat(0xb8a17b),rock:mat(0x4a4b43),paper:mat(0xd8cfb4),rust:mat(0x75503a)};
 let world=new THREE.Group();scene.add(world);let movers=[],current=0,playing=false,muted=false,shotTimer=0,shotDuration=7,raf=0,audio=null,audioNodes=[];
 const box=(g,x,y,z,w,h,d,m,opts={})=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
