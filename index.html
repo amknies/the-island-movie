@@ -1,254 +1,122 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111b">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; media-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>THE ISLAND — Part 1</title>
 <style>
-:root{color-scheme:dark;font-family:Arial,sans-serif;background:#03070c;color:#f5f1e8}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03070c}
-#app{height:100dvh;display:flex;flex-direction:column;background:#050a10}
-header{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#b9c3c9;font-size:10px;letter-spacing:3px;border-bottom:1px solid #ffffff18}
-header b{color:#d8b77c;font-weight:500}
-#frame{position:relative;flex:1;min-height:0;overflow:hidden;background:#07121b}
-svg{display:block;width:100%;height:100%;background:#07121b}
-.scene{transform-origin:50% 50%;animation:camera 12s ease-in-out infinite alternate}
-.scene.cam-wide{animation:cameraWide 13s ease-in-out infinite alternate}
-.scene.cam-medium{animation:cameraMedium 8s ease-in-out infinite alternate}
-.scene.cam-close{animation:cameraClose 7s ease-in-out infinite alternate}
-.scene.cam-low{animation:cameraLow 8s ease-in-out infinite alternate}
-.scene.cam-ground{animation:cameraGround 7s ease-in-out infinite alternate}
-.scene.cam-window{animation:cameraWindow 9s ease-in-out infinite alternate}
-@keyframes camera{from{transform:scale(1.015) translate(-.3%,.2%)}to{transform:scale(1.09) translate(.4%,-.4%)}}
-@keyframes cameraWide{from{transform:scale(1.01) translate(0,0)}to{transform:scale(1.055) translate(-.6%,.3%)}}
-@keyframes cameraMedium{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.15) translate(-1.2%,-.5%)}}
-@keyframes cameraClose{from{transform:scale(1.18) translate(.3%,.2%)}to{transform:scale(1.28) translate(-.6%,-.4%)}}
-@keyframes cameraLow{from{transform:scale(1.1) translate(0,1.2%)}to{transform:scale(1.17) translate(-.5%,.3%)}}
-@keyframes cameraGround{from{transform:scale(1.15) translate(0,1%)}to{transform:scale(1.24) translate(-.5%,-.2%)}}
-@keyframes cameraWindow{from{transform:scale(1.1) translate(1%,0)}to{transform:scale(1.2) translate(-.5%,-.3%)}}
-#sceneLayer{transition:opacity .55s ease;opacity:1}
-#sceneLayer.fade{opacity:0}
-.sky{transition:fill 1s}.sea{animation:sea 7s ease-in-out infinite alternate;transform-origin:center}
-.ship{transform-origin:50% 50%;animation:shipRock 4.5s ease-in-out infinite alternate}
-@keyframes shipRock{from{transform:rotate(-1.1deg) translateY(2px)}to{transform:rotate(1.3deg) translateY(-4px)}}
-@keyframes sea{to{transform:translateX(18px) scaleY(1.035)}}
-.waveLine{fill:none;stroke:#b8dce2;stroke-width:3;opacity:.24;animation:wave 5s ease-in-out infinite alternate}
-@keyframes wave{to{transform:translateX(24px)}}
-.rainLine{stroke:#d9e8e9;stroke-width:2;opacity:.45;animation:rain .35s linear infinite}
-@keyframes rain{to{transform:translate(24px,60px)}}
-.lightning{opacity:0;animation:lightning 7s infinite}
-@keyframes lightning{0%,44%,47%,100%{opacity:0}45%,46%{opacity:.62}}
-.character{transform-box:fill-box;transform-origin:50% 100%}
-.walk{animation:walk .55s ease-in-out infinite alternate}
-@keyframes walk{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-4px)}}
-.breathe{animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{50%{transform:translateY(-3px)}}
-.sway{animation:sway 3s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes sway{to{transform:rotate(2deg)}}
-.flicker{animation:flicker 2.2s ease-in-out infinite}
-@keyframes flicker{50%{opacity:.35}}
-#filmShade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,#0009 100%)}
-#letterbox:before,#letterbox:after{content:"";position:absolute;left:0;right:0;height:clamp(14px,3.8vh,34px);background:#020407;z-index:3;pointer-events:none}
-#letterbox:before{top:0}#letterbox:after{bottom:0}
-#title,#ending{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#0a1722f2,#02060bf7);z-index:5;transition:opacity .8s}
-#title.hide{opacity:0;pointer-events:none}
-.kicker{font-size:10px;letter-spacing:6px;color:#d9b979;margin-bottom:18px}
-h1{font-family:Georgia,serif;font-size:clamp(46px,10vw,112px);font-weight:400;letter-spacing:.13em;margin:0;text-shadow:0 8px 40px #000}
-.sub{font-size:10px;letter-spacing:4px;color:#b9c5cc;margin-top:18px}
-#start,#replay{margin:30px auto 0;border:1px solid #d6b77d;background:#d6b77d;color:#10151a;padding:14px 28px;font-size:11px;letter-spacing:3px;cursor:pointer}
-#ending{display:none;background:#02060bea}#ending.show{display:grid}
-#ending h2{font:clamp(40px,8vw,82px) Georgia,serif;letter-spacing:.12em;color:#d9b979;margin:0}
-#controls{height:72px;flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#070c12;border-top:1px solid #ffffff18}
-button{font:inherit}
-.ctrl{width:39px;height:39px;border-radius:50%;border:1px solid #ffffff38;background:#111b26;color:#f4f0e8;font-size:16px;cursor:pointer}
-.ctrl.main{width:45px;height:45px;background:#d6b77d;color:#10151a;border:0}
-.ctrl:disabled{opacity:.35}
-#progressWrap{flex:1;min-width:30px}
-#progress{height:3px;background:#ffffff25;border-radius:9px;overflow:hidden}
-#bar{height:100%;width:0;background:#d6b77d;transition:width .3s}
-#count{font-size:9px;letter-spacing:2px;color:#aab5bf;margin-top:7px}
-.toggle{border:0;background:none;color:#b9c4cc;font-size:10px;letter-spacing:1px;padding:8px;cursor:pointer}
-@media(max-width:520px){header{height:36px;font-size:8px;letter-spacing:2px}#controls{gap:6px;padding:7px 8px}.ctrl{width:35px;height:35px}.ctrl.main{width:41px;height:41px}.toggle{font-size:8px;padding:4px}}
-</style>
-</head>
-<body>
-<main id="app">
-<header><span>AN ORIGINAL SUSPENSE FILM</span><b>PART I</b></header>
-<section id="frame">
-<div id="letterbox"><svg id="movie" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated cinematic scenes from The Island">
-<defs>
- <linearGradient id="oceanSky" x2="0" y2="1"><stop stop-color="#081521"/><stop offset=".62" stop-color="#314a56"/><stop offset="1" stop-color="#182e39"/></linearGradient>
- <linearGradient id="stormSky" x2="0" y2="1"><stop stop-color="#101721"/><stop offset=".7" stop-color="#38434a"/><stop offset="1" stop-color="#14212a"/></linearGradient>
- <linearGradient id="seaGrad" x2="0" y2="1"><stop stop-color="#315767"/><stop offset="1" stop-color="#071923"/></linearGradient>
- <linearGradient id="sandGrad" x2="0" y2="1"><stop stop-color="#d5b68b"/><stop offset="1" stop-color="#94704f"/></linearGradient>
- <linearGradient id="jungleGrad" x2="0" y2="1"><stop stop-color="#78927b"/><stop offset=".42" stop-color="#294d3c"/><stop offset="1" stop-color="#0b211c"/></linearGradient>
- <linearGradient id="cabinGrad" x2="0" y2="1"><stop stop-color="#293b36"/><stop offset="1" stop-color="#0a1113"/></linearGradient>
- <linearGradient id="wood" x2="1"><stop stop-color="#30241c"/><stop offset=".5" stop-color="#79563a"/><stop offset="1" stop-color="#30231b"/></linearGradient>
- <radialGradient id="lantern"><stop stop-color="#fff3bc"/><stop offset=".2" stop-color="#f8c56d" stop-opacity=".85"/><stop offset="1" stop-color="#f8c56d" stop-opacity="0"/></radialGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
- <filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter>
-</defs>
-<g id="sceneLayer"></g>
-</svg></div>
-<div id="filmShade"></div>
-<div id="title"><div><div class="kicker">SUSPENSE · MYSTERY · SURVIVAL</div><h1>THE ISLAND</h1><div class="sub">PART ONE · THE LAST VOYAGE</div><button id="start">BEGIN FILM</button></div></div>
-<div id="ending"><div><div class="kicker">END OF PART ONE</div><h2>FOUND YOU.</h2><div class="sub">TO BE CONTINUED</div><button id="replay">WATCH AGAIN</button></div></div>
-</section>
-<footer id="controls">
-<button class="ctrl" id="prev" aria-label="Previous scene">‹</button><button class="ctrl main" id="play" aria-label="Pause or play">Ⅱ</button><button class="ctrl" id="next" aria-label="Next scene">›</button>
-<div id="progressWrap"><div id="progress"><div id="bar"></div></div><div id="count">SHOT 01 / 30</div></div>
-<button class="toggle" id="sound">SOUND ON</button>
-</footer>
-</main>
-<script>
-const shots=[
-{chapter:1,kind:'ship',cam:'wide',action:'deck',duration:6500},
-{chapter:1,kind:'ship',cam:'medium',action:'ethan-rail',duration:6500},
-{chapter:1,kind:'ship',cam:'close',action:'ethan-looking',duration:5000},
-{chapter:1,kind:'ocean',cam:'wide',action:'black-water',duration:5500},
-{chapter:1,kind:'ship',cam:'low',action:'lights-flicker',duration:5000},
-{chapter:1,kind:'storm',cam:'wide',action:'cloud-wall',duration:5500},
-{chapter:2,kind:'storm',cam:'wide',action:'ship-rocking',duration:6500},
-{chapter:2,kind:'storm',cam:'deck',action:'ethan-stumbles',duration:5500},
-{chapter:2,kind:'storm',cam:'hall',action:'hallway',duration:5500},
-{chapter:2,kind:'storm',cam:'low',action:'wave-hits',duration:6500},
-{chapter:2,kind:'storm',cam:'dark',action:'silhouette',duration:5500},
-{chapter:2,kind:'storm',cam:'close',action:'ethan-turns',duration:4500},
-{chapter:2,kind:'storm',cam:'wide',action:'water-wall',duration:5500},
-{chapter:3,kind:'beach',cam:'wide',action:'shoreline',duration:6500},
-{chapter:3,kind:'beach',cam:'close',action:'ethan-wakes',duration:6000},
-{chapter:3,kind:'beach',cam:'medium',action:'ethan-searches',duration:5500},
-{chapter:3,kind:'beach',cam:'wide',action:'empty-horizon',duration:5500},
-{chapter:3,kind:'jungle',cam:'medium',action:'blue-fabric',duration:6000},
-{chapter:4,kind:'jungle',cam:'wide',action:'cabin-reveal',duration:6500},
-{chapter:4,kind:'cabin',cam:'medium',action:'new-door',duration:5500},
-{chapter:4,kind:'cabin',cam:'interior',action:'photograph',duration:6000},
-{chapter:4,kind:'cabin',cam:'ground',action:'footprints',duration:5500},
-{chapter:5,kind:'jungle',cam:'wide',action:'smoke',duration:5500},
-{chapter:5,kind:'jungle',cam:'clearing',action:'fire-camp',duration:6500},
-{chapter:5,kind:'jungle',cam:'tree',action:'warning-tree',duration:5500},
-{chapter:5,kind:'cabin',cam:'interior',action:'ringing-phone',duration:6500},
-{chapter:5,kind:'cabin',cam:'close',action:'phone-call',duration:6500},
-{chapter:5,kind:'cabin',cam:'door',action:'outside-steps',duration:5500},
-{chapter:6,kind:'cabin',cam:'interior',action:'barricade',duration:6000},
-{chapter:6,kind:'night',cam:'wide',action:'distant-light',duration:5500},
-{chapter:6,kind:'night',cam:'window',action:'warning-paper',duration:6000},
-{chapter:6,kind:'night',cam:'wide',action:'crowd',duration:6500},
-{chapter:6,kind:'night',cam:'interior',action:'face-window',duration:6000},
-{chapter:6,kind:'night',cam:'close',action:'woman-reveal',duration:5500},
-{chapter:6,kind:'night',cam:'door',action:'door-opens',duration:6000},
-{chapter:6,kind:'night',cam:'black',action:'found-you',duration:5500}
-];
-const layer=document.getElementById('sceneLayer');
-let i=0,playing=false,muted=false,timer=null,ctx=null,ambienceNodes=[];
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:#f4f0e8;font-family:Arial,sans-serif}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0007,transparent 25%,transparent 72%,#0009)}#bars:before,#bars:after{content:"";position:absolute;left:0;right:0;height:clamp(14px,4vh,42px);background:#030507;pointer-events:none;z-index:2}#bars:before{top:0}#bars:after{bottom:0}header{position:absolute;z-index:3;top:44px;left:5vw;right:5vw;display:flex;justify-content:space-between;font-size:10px;letter-spacing:3px;color:#c5c6c2}header b{font-weight:500;color:#d9bd8c}#caption{position:absolute;z-index:3;left:8vw;bottom:clamp(72px,10vh,110px);font-size:clamp(12px,1.8vw,18px);letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 8px #000;max-width:76vw}#controls{position:absolute;z-index:4;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#071019e8;border:1px solid #ffffff25;border-radius:28px;padding:7px 10px;backdrop-filter:blur(8px)}button{background:#192630;color:#f4f0e8;border:1px solid #ffffff35;border-radius:20px;padding:9px 13px;font-size:11px;letter-spacing:1px}button:disabled{opacity:.35}#progress{width:min(20vw,150px);height:3px;background:#ffffff35;border-radius:5px;overflow:hidden}#bar{height:100%;width:0;background:#d7b77c}#intro{position:absolute;z-index:5;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#182630f2,#020609 75%);transition:opacity .8s}.hide{opacity:0!important;pointer-events:none!important}.eyebrow{letter-spacing:5px;color:#d2b37d;font-size:10px}.mainTitle{font-family:Georgia,serif;font-size:clamp(42px,8vw,88px);letter-spacing:8px;margin:14px 0}.sub{color:#c3c6c3;letter-spacing:3px;font-size:11px;margin-bottom:26px}#start{padding:13px 30px;border-radius:3px;letter-spacing:2px;background:#d4bd96;color:#111;border:0}#loading{position:absolute;inset:0;display:grid;place-content:center;color:#ddd;font-size:12px;letter-spacing:2px;z-index:8;background:#05090d}#loading.hide{display:none}
+</style></head><body>
+<div id="stage"></div><div id="shade"></div><div id="bars"></div>
+<header><span>THE ISLAND <b>— PART 1</b></span><span id="chapter">CHAPTER 1 · THE VOYAGE</span></header>
+<div id="caption">A quiet night at sea.</div>
+<div id="controls"><button id="prev">BACK</button><button id="play">PAUSE</button><div id="progress"><div id="bar"></div></div><button id="next">NEXT</button><button id="sound">SOUND ON</button></div>
+<div id="intro"><div class="eyebrow">AN IMMERSIVE CINEMATIC STORY</div><div class="mainTitle">THE ISLAND</div><div class="sub">PART ONE · THE VOYAGE</div><button id="start">ENTER THE STORY</button></div>
+<div id="loading">BUILDING THE WORLD…</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s);
-function el(tag,attrs={},children=''){return '<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+String(v).replace(/"/g,'&quot;')+'"').join(' ')+'>'+children+'</'+tag+'>'}
-function rect(x,y,w,h,fill,rx=0,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" '+extra+'/>'}
-function circle(x,y,r,fill,extra=''){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>'}
-function path(d,fill,extra=''){return '<path d="'+d+'" fill="'+fill+'" '+extra+'/>'}
-function line(x1,y1,x2,y2,stroke,w=2,extra=''){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>'}
-function person(x,y,scale=1,opts={}){
- const skin=opts.skin||'#bd896b',hair=opts.hair||'#38251f',shirt=opts.shirt||'#526b76',pants=opts.pants||'#202b34',pose=opts.pose||'stand',female=!!opts.female;
- let arms=(pose==='run'||pose==='walk')?'<path d="M-13 -65 L-34 -43 L-43 -22" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M13 -65 L32 -81 L43 -70" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':pose==='point'?'<path d="M-13 -65 L-31 -43 L-36 -23 M13 -65 L39 -84 L72 -91" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':pose==='kneel'?'<path d="M-12 -65 L-31 -45 L-43 -18 M13 -65 L35 -48 L45 -24" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>':'<path d="M-13 -65 L-28 -38 L-25 -9 M13 -65 L28 -39 L24 -9" stroke="'+skin+'" stroke-width="10" stroke-linecap="round" fill="none"/>';
- let legs=(pose==='run'||pose==='walk')?'<path d="M-8 -31 L-25 -5 L-45 0 M8 -31 L28 -12 L46 -27" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>':pose==='kneel'?'<path d="M-8 -31 L-15 -8 L-36 -6 M8 -31 L22 -10 L43 -10" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>':'<path d="M-8 -32 L-11 0 M8 -32 L12 0" stroke="'+pants+'" stroke-width="15" stroke-linecap="round" fill="none"/>';
- const face='<ellipse cx="0" cy="-91" rx="18" ry="22" fill="'+skin+'"/><path d="M-18 -98 Q-15 -121 4 -115 Q21 -112 18 -94 Q8 -104 0 -104 Q-10 -102 -18 -98" fill="'+hair+'"/><path d="M-13 -91 Q-9 -94 -5 -91 M5 -91 Q9 -94 13 -91" stroke="#38231d" stroke-width="2.2" fill="none"/><circle cx="-8" cy="-91" r="2.2" fill="#201a18"/><circle cx="8" cy="-91" r="2.2" fill="#201a18"/><path d="M0 -88 L-2 -83 L2 -82" stroke="#8c5e4d" stroke-width="1.4" fill="none"/><path d="M-5 -77 Q0 -74 5 -77" stroke="#784c43" stroke-width="1.7" fill="none"/><path d="M-19 -91 Q-25 -92 -23 -84 Q-21 -80 -17 -84 M19 -91 Q25 -92 23 -84 Q21 -80 17 -84" fill="'+skin+'"/><path d="M-18 -102 Q-12 -119 2 -117 Q15 -118 19 -103 Q8 -111 -1 -107 Q-10 -106 -18 -102" fill="'+hair+'"/>';
- return '<g transform="translate('+x+' '+y+') scale('+scale+')"><g class="character '+((pose==='run'||pose==='walk')?'walk':'breathe')+'">'+legs+'<path d="M-15 -76 Q0 -83 15 -76 L19 -35 Q0 -27 -19 -35Z" fill="'+shirt+'" stroke="#101b20" stroke-width="2"/><path d="M-12 -74 L0 -65 L12 -74" fill="none" stroke="#d5d4c8" stroke-width="2" opacity=".8"/><path d="M-13 -53 L-5 -49 M13 -53 L5 -49" fill="none" stroke="#dce1dc" stroke-width="1.5" opacity=".3"/>'+arms+face+'<path d="M-18 -35 L-27 -30 M18 -35 L27 -30" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/><path d="M-16 0 L-5 0 M7 0 L21 0" stroke="#141a20" stroke-width="7" stroke-linecap="round"/><path d="M-20 1 L-3 1 M4 1 L24 1" stroke="#080d12" stroke-width="5" stroke-linecap="round"/></g></g>';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07121b);scene.fog=new THREE.FogExp2(0x111a20,.014);
+const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,240);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;$('stage').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9eb7c9,0x211912,1.15));
+const sun=new THREE.DirectionalLight(0xffdfb1,2.1);sun.position.set(-7,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const fill=new THREE.PointLight(0x9bb7c8,.35,35);fill.position.set(0,4,4);scene.add(fill);
+const mat=(color,rough=.82,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const M={wood:mat(0x553b2a),wood2:mat(0x77563a),darkwood:mat(0x2d2119),metal:mat(0x46525a,.42,.7),steel:mat(0x849095,.35,.72),cream:mat(0xb9b5a8),cloth:mat(0x59666b),blue:mat(0x354c5c),skin:mat(0xb98164),hair:mat(0x30231e),black:mat(0x101419),glass:mat(0x203b49,.22,.35),leaf:mat(0x254b34),leaf2:mat(0x416344),sand:mat(0xb8a17b),rock:mat(0x4a4b43),paper:mat(0xd8cfb4),rust:mat(0x75503a)};
+let world=new THREE.Group();scene.add(world);let movers=[],current=0,playing=false,muted=false,shotTimer=0,shotDuration=7,raf=0,audio=null,audioNodes=[];
+const box=(g,x,y,z,w,h,d,m,opts={})=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+const cyl=(g,x,y,z,rt,rb,h,m,seg=12)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+const sphere=(g,x,y,z,sx,sy,sz,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
+const plane=(g,x,y,z,w,h,m,rx=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.rotation.x=rx;o.position.set(x,y,z);o.receiveShadow=true;g.add(o);return o};
+function clear(){scene.remove(world);world=new THREE.Group();scene.add(world);movers=[]}
+function addFloor(w=18,d=18,m=M.wood){box(world,0,-.16,0,w,.3,d,m)}
+function wall(x,y,z,w,h,d,m=M.wood){box(world,x,y,z,w,h,d,m)}
+function lamp(x,y,z,color=0xffc77d){const p=new THREE.PointLight(color,1.25,9);p.position.set(x,y,z);world.add(p);sphere(world,x,y,z,.09,.13,.09,mat(color,.2));}
+function person(x,z,opts={}){const g=new THREE.Group();g.position.set(x,0,z);world.add(g);const skin=opts.skin?mat(opts.skin):M.skin,shirt=opts.shirt?mat(opts.shirt):M.blue,pants=opts.pants?mat(opts.pants):M.black,hair=opts.hair?mat(opts.hair):M.hair;
+cyl(g,0,1.02,0,.24,.28,.66,shirt);sphere(g,0,1.56,0,.22,.27,.22,skin);sphere(g,0,1.72,-.025,.23,.13,.23,hair);sphere(g,-.085,1.58,.19,.025,.025,.018,M.black);sphere(g,.085,1.58,.19,.025,.025,.018,M.black);
+const armL=cyl(g,-.32,1.04,0,.075,.09,.56,skin),armR=cyl(g,.32,1.04,0,.075,.09,.56,skin);armL.rotation.z=-.2;armR.rotation.z=.2;
+const legL=cyl(g,-.13,.42,0,.09,.11,.58,pants),legR=cyl(g,.13,.42,0,.09,.11,.58,pants);g.userData={legL,legR,armL,armR,walk:!!opts.walk};if(opts.walk)movers.push(g);return g}
+function windowFrame(x,y,z,w,h){box(world,x,y,z,w+.14,.12,.16,M.darkwood);box(world,x,y+h,z,w+.14,.12,.16,M.darkwood);box(world,x-w/2,y+h/2,z,.12,h,.16,M.darkwood);box(world,x+w/2,y+h/2,z,.12,h,.16,M.darkwood);box(world,x,y+h/2,z-.025,w,h,.035,M.glass);box(world,x,y+h/2,z-.05,.045,h,M.cream);box(world,x,y+h/2,z-.05,w,.045,M.cream)}
+function door(x,y,z,w=1,h=2){box(world,x,y,z,w,h,.16,M.darkwood);box(world,x,y,z-.1,w-.12,h-.14,.035,M.wood2);sphere(world,x+w*.36,y-.05,z-.15,.045,.045,.045,M.steel)}
+function shipInterior(room='corridor'){clear();scene.background.set(0x101922);scene.fog=new THREE.FogExp2(0x111a20,.022);addFloor(16,24,M.darkwood);
+wall(0,2.1,-12,16,4.5,.4);wall(-8,2,0,.4,4,24);wall(8,2,0,.4,4,24);
+for(let z=-10;z<11;z+=2){box(world,-7.75,2,z,.15,3.8,.12,M.wood2);box(world,7.75,2,z,.15,3.8,.12,M.wood2)}
+for(let x=-6;x<=6;x+=2){box(world,x,4.25,0,.09,.15,24,M.metal)}
+for(let z=-9;z<10;z+=4){lamp(-2,3.55,z,0xffc17b);lamp(3,3.55,z,0xffc17b)}
+if(room==='corridor'){for(let z=-8;z<=8;z+=4){door(-7.72,1.2,z,.9,2.2);door(7.72,1.2,z,.9,2.2)}box(world,0,2.3,-11.7,1.3,1.4,.15,M.wood2);for(let z=-7;z<9;z+=2)box(world,0,.02,z,1.5,.04,.05,M.steel)}
+if(room==='mess'){for(let z=-5;z<=5;z+=4){box(world,0,.75,z,4,.15,1.6,M.wood2);for(let x of [-1.6,1.6])for(let zz of [z-.55,z+.55])box(world,x,.35,zz,.12,.8,.12,M.darkwood);for(let x of [-2.7,2.7]){box(world,x,.5,z,.7,.1,1.2,M.metal)}}for(let x=-5;x<=5;x+=2)box(world,x,2.9,-11.7,.12,1.1,.12,M.wood2)}
+if(room==='bunks'){for(let z=-8;z<=8;z+=4){for(let side of [-1,1]){box(world,side*5,1.15,z,2.6,.18,2.7,M.metal);box(world,side*5,1.3,z,2.35,.16,2.45,M.cream);box(world,side*5,2.35,z,2.6,.16,2.7,M.metal);box(world,side*5,2.5,z,2.35,.16,2.45,M.cream);}}}
+if(room==='bridge'){wall(0,1.5,-11.65,14,2.7,.18,M.metal);for(let x=-5;x<=5;x+=2)windowFrame(x,1.6,-11.5,1.7,1.7);box(world,0,1.15,-7,4,.3,1.5,M.metal);for(let x=-1.3;x<=1.3;x+=.6)box(world,x,1.45,-7,.12,.3,.12,M.cream)}
+if(room==='engine'){for(let x=-5;x<=5;x+=3){cyl(world,x,1.3,-2,1.1,1.1,2,M.metal,24);cyl(world,x,2.35,-2,.35,.35,.25,M.rust,16);for(let y=.4;y<3;y+=.4)box(world,x+1.15,y,-2,.08,.08,4,M.rust)}}
+return room}
+function shipDeck(storm=false){clear();scene.background.set(storm?0x252f39:0x53717c);scene.fog=new THREE.FogExp2(storm?0x34404a:0x6d8790,.012);addFloor(25,34,mat(0x493b2c));box(world,0,1.3,-15,18,2.8,.7,M.cream);box(world,0,1.3,15,18,2.8,.7,M.cream);for(let x=-11;x<=11;x+=2){cyl(world,x,1.3,-13,.09,.09,2.5,M.steel);cyl(world,x,1.3,13,.09,.09,2.5,M.steel)}for(let x of [-8,-4,0,4,8]){box(world,x,3,-7,2.3,3,.18,M.cream);windowFrame(x,2.2,-6.8,1.1,1.1)}box(world,0,4,-10,8,1.4,6,M.cream);for(let x of [-5,5])cyl(world,x,5,-11,.28,.28,2,M.metal);for(let x=-10;x<=10;x+=2)box(world,x,.25,0,.08,.5,.08,M.steel);for(let i=0;i<8;i++){const wave=plane(world,-12+i*3,-.4,17,3,28,mat(storm?0x344d5c:0x1d5265,.35),-Math.PI/2);wave.position.y=-.55}return 'deck'}
+function ocean(){clear();scene.background.set(0x101d29);scene.fog=new THREE.FogExp2(0x1b2b38,.012);for(let i=0;i<14;i++){const w=box(world,0,-.5-i*.1,-i*3,80,.2,12,mat(i%2?0x183f53:0x204c60,.28));w.userData.wave=true;movers.push(w)}}
+function beach(){clear();scene.background.set(0x8aa9a7);scene.fog=new THREE.FogExp2(0xa6b8aa,.008);addFloor(80,60,M.sand);for(let i=0;i<12;i++){const w=box(world,-30+i*6,.05,-20,5,.08,35,mat(0x2a6670,.32));w.userData.wave=true;movers.push(w)}for(let i=0;i<14;i++){const rock=sphere(world,(Math.random()-.5)*36,.2,(Math.random()-.5)*24,.5+Math.random(),.3,.5+Math.random(),M.rock)}}
+function jungle(){clear();scene.background.set(0x19382b);scene.fog=new THREE.FogExp2(0x254532,.028);addFloor(55,55,mat(0x263628));for(let i=0;i<70;i++){let x=(Math.random()-.5)*48,z=(Math.random()-.5)*48;const h=5+Math.random()*5;cyl(world,x,h/2,z,.22,.42,h,M.darkwood,8);for(let j=0;j<5;j++){const l=sphere(world,x+(Math.random()-.5)*2,h*.65+(Math.random()-.5)*2,z+(Math.random()-.5)*2,1.5,1.2,1.5,j%2?M.leaf:M.leaf2)}}for(let i=0;i<24;i++){let x=(Math.random()-.5)*40,z=(Math.random()-.5)*40;const l=sphere(world,x,1.3,z,1.1,1.6,1.1,i%2?M.leaf:M.leaf2)}}
+function cabinInterior(){clear();scene.background.set(0x17130f);scene.fog=new THREE.FogExp2(0x21180f,.02);addFloor(14,16,M.darkwood);wall(0,2,-8,14,4,.4,M.wood);wall(-7,2,0,.4,4,16,M.wood);wall(7,2,0,.4,4,16,M.wood);for(let x=-6;x<7;x+=1.2){box(world,x,3.95,0,.08,.12,16,M.wood2)}windowFrame(-3,1.6,-7.75,2.2,1.6);windowFrame(3,1.6,-7.75,2.2,1.6);door(0,1,-7.75,1.4,2.2);box(world,-3,.75,-2,2.6,.16,1.2,M.wood2);box(world,-3,1.1,-2,.3,.55,.3,M.metal);box(world,3,.6,1,2,.15,1,M.wood2);cyl(world,3,1,1,.12,.12,.8,M.metal);box(world,0,1.2,3,1.5,.16,1,M.wood2);box(world,0,1.35,3,.6,.1,.7,M.paper);lamp(-4,3,-1,0xffb55e);lamp(4,2.8,4,0xffa64d)}
+function nightOutside(){jungle();scene.background.set(0x030a12);scene.fog=new THREE.FogExp2(0x07111a,.035);for(let i=0;i<35;i++){let x=(Math.random()-.5)*45,z=(Math.random()-.5)*45;const l=sphere(world,x,1.5+Math.random()*3,z,.06,.06,.06,mat(0xd8d4a0));}}
+function propPhone(x,y,z){box(world,x,y,z,.42,.12,.62,M.black);box(world,x,y+.07,z,.32,.015,.48,M.glass);for(let i=0;i<9;i++)sphere(world,x-.12+(i%3)*.12,y+.09,z-.12+Math.floor(i/3)*.12,.018,.012,.018,M.cream)}
+function propPaper(x,y,z){box(world,x,y,z,.9,.03,1.1,M.paper);for(let i=0;i<4;i++)box(world,x,y+.02,z-.3+i*.18,.6,.012,.018,M.darkwood)}
+function cameraTo(x,y,z,tx,ty,tz){camera.position.set(x,y,z);camera.lookAt(tx,ty,tz)}
+const shots=[
+{ch:1,title:'THE VOYAGE',room:'bridge',cam:[0,2.8,5,0,1.8,-9],caption:'A ship cuts through the open water.',time:8},
+{ch:1,room:'mess',cam:[7,2,5,0,1,-3],caption:'Below deck, the crew move through the mess hall.',time:7},
+{ch:1,room:'corridor',cam:[-5,1.8,6,0,1.4,-5],caption:'Ethan walks the narrow passageway.',time:7,person:[-2,0,{walk:true}]},
+{ch:1,room:'bunks',cam:[5,2,7,-4,1,-2],caption:'Rows of bunks line the sleeping quarters.',time:7},
+{ch:1,room:'bridge',cam:[-4,2.2,4,0,2,-9],caption:'The bridge windows look out over a darkening sea.',time:7,people:[[0,0,{}],[2,1,{shirt:0x6a594b}]]},
+{ch:1,deck:true,storm:false,cam:[10,4,12,0,1,-5],caption:'The calm ocean stretches beyond the rail.',time:7},
+{ch:1,deck:true,storm:true,cam:[-8,3,9,0,1,-3],caption:'The sky begins to change.',time:7},
+{ch:2,room:'corridor',storm:true,cam:[0,1.8,8,0,1.5,-8],caption:'The ship groans as the storm reaches it.',time:7,person:[0,0,{walk:true}]},
+{ch:2,room:'engine',storm:true,cam:[8,2.5,7,0,1.5,-2],caption:'Deep below, the machinery shudders.',time:7},
+{ch:2,deck:true,storm:true,cam:[-10,4,10,0,1,-5],caption:'Waves crash over the deck.',time:8,people:[[-2,0,{walk:true}],[2,-1,{walk:true}]]},
+{ch:2,room:'bridge',storm:true,cam:[0,2.4,5,0,1.5,-9],caption:'The crew struggle to keep control.',time:7,people:[[-2,0,{walk:true}],[2,0,{walk:true}]]},
+{ch:2,deck:true,storm:true,cam:[0,5,14,0,0,-7],caption:'A wall of water rises beside the ship.',time:8},
+{ch:2,room:'corridor',storm:true,cam:[5,1.7,7,-3,1,-4],caption:'The lights flicker. Ethan turns toward the noise.',time:7,person:[-1,0,{walk:true}]},
+{ch:3,beach:true,cam:[12,5,16,0,0,0],caption:'Silence. The shore is unfamiliar.',time:8},
+{ch:3,beach:true,cam:[2,1.5,5,0,1,0],caption:'Ethan wakes alone on the sand.',time:7,person:[0,1,{walk:true}]},
+{ch:3,beach:true,cam:[-5,2,7,0,1,-5],caption:'He searches the empty shoreline.',time:7,person:[1,-1,{walk:true}]},
+{ch:3,jungle:true,cam:[0,2,10,0,2,-6],caption:'Something catches his eye among the trees.',time:7},
+{ch:3,jungle:true,cam:[-4,1.8,5,0,1,-5],caption:'A strip of fabric hangs from a branch.',time:7},
+{ch:4,jungle:true,cam:[12,4,14,0,1,-3],caption:'A cabin appears beyond the trees.',time:8},
+{ch:4,cabin:true,cam:[5,2.2,7,0,1,-4],caption:'The cabin door stands slightly open.',time:7},
+{ch:4,cabin:true,cam:[0,2,6,0,1,-6],caption:'Inside, dust hangs in the still air.',time:7},
+{ch:4,cabin:true,cam:[-4,1.6,5,0,1,-4],caption:'An old photograph lies on the table.',time:7,prop:'paper'},
+{ch:4,jungle:true,cam:[1,1.3,5,0,.2,-3],caption:'Footprints lead away from the cabin.',time:7},
+{ch:5,jungle:true,cam:[14,4,13,0,1,-4],caption:'Smoke rises somewhere deeper inland.',time:8},
+{ch:5,jungle:true,cam:[-6,2.5,7,0,1,-3],caption:'A clearing opens between the trees.',time:7,people:[[0,0,{}],[2,-1,{shirt:0x71624e}]]},
+{ch:5,jungle:true,cam:[3,2,6,0,1,-5],caption:'A warning has been left where he will find it.',time:7,prop:'paper'},
+{ch:5,cabin:true,cam:[3,1.8,6,0,1,2],caption:'A phone begins to ring inside the cabin.',time:7,prop:'phone'},
+{ch:5,cabin:true,cam:[-2,1.6,4,0,1,2],caption:'The call connects. No one speaks at first.',time:8,person:[0,0,{}]},
+{ch:5,cabin:true,cam:[0,1.8,7,0,1,-6],caption:'Footsteps approach from outside.',time:7},
+{ch:6,night:true,cam:[15,5,16,0,1,-4],caption:'Night falls over the island.',time:8},
+{ch:6,cabin:true,night:true,cam:[0,1.8,6,0,1,-6],caption:'Ethan waits inside the darkened cabin.',time:7,person:[0,0,{}]},
+{ch:6,night:true,cam:[-5,2,7,0,1,-5],caption:'A light moves between the trees.',time:7},
+{ch:6,cabin:true,night:true,cam:[4,2,5,0,1,-7],caption:'A message appears at the window.',time:7,prop:'paper'},
+{ch:6,night:true,cam:[12,3,12,0,1,-4],caption:'Figures stand silently among the trees.',time:8,people:[[-3,-2,{}],[0,-4,{shirt:0x62584e}],[3,-1,{shirt:0x47535a}]]},
+{ch:6,cabin:true,night:true,cam:[-3,1.7,4,0,1,-6],caption:'A familiar face appears beyond the glass.',time:7,person:[0,0,{shirt:0x786052}]},
+{ch:6,cabin:true,night:true,cam:[0,1.8,5,0,1,-7],caption:'The cabin door begins to open.',time:7},
+{ch:6,night:true,cam:[0,1.6,3,0,1,-8],caption:'“Found you.”',time:8}
+];
+function build(s){clear();scene.fog=new THREE.FogExp2(s.storm?0x303b45:s.night?0x07111a:0x111a20,s.storm?.024:s.night?.03:.014);scene.background.set(s.storm?0x29343e:s.night?0x050b13:s.beach?0x8ba9a4:s.jungle?0x1b382b:s.cabin?0x21180f:0x182833);
+if(s.room)shipInterior(s.room);else if(s.deck)shipDeck(s.storm);else if(s.beach)beach();else if(s.jungle||s.night) s.night?nightOutside():jungle();else ocean();
+if(s.cabin){cabinInterior();if(s.night){scene.background.set(0x05080d);scene.fog=new THREE.FogExp2(0x090d12,.025)}}
+if(s.storm){const rainMat=mat(0x8fa9b4,.3);for(let i=0;i<80;i++){let r=box(world,(Math.random()-.5)*28,Math.random()*8,(Math.random()-.5)*30,.018,.5,.018,rainMat);r.userData.rain=true;movers.push(r)}}
+if(s.person)person(s.person[0],s.person[1],s.person[2]);if(s.people)s.people.forEach(p=>person(p[0],p[1],p[2]));
+if(s.prop==='phone'){propPhone(0,1.1,1)}if(s.prop==='paper'){propPaper(0,1.1,1)}
+if(s.night&&s.cabin){const moon=new THREE.PointLight(0x8ba9d5,1.5,18);moon.position.set(0,3,-6);world.add(moon)}
+cameraTo(...s.cam);
+if(s.storm){sun.intensity=.55;fill.intensity=.2}else if(s.night){sun.intensity=.12;fill.intensity=.12}else{sun.intensity=1.6;fill.intensity=.3}
 }
-function tree(x,y,s=1){return '<g class="sway" transform="translate('+x+' '+y+') scale('+s+')">'+path('M-8 0 Q-3 -90 -10 -165 L9 -165 Q3 -75 11 0','#30281d')+path('M0 -180 C-70 -205 -75 -270 -30 -283 C-35 -335 35 -340 42 -292 C92 -270 67 -210 0 -180','#183e2d')+path('M0 -222 C-55 -260 -18 -315 14 -306 C60 -318 75 -260 30 -228','#28553b')+'</g>'}
-function waves(){let s='';for(let n=0;n<11;n++){let y=400+n*28;s+=path('M0 '+y+' Q130 '+(y-20)+' 260 '+y+' T520 '+y+' T780 '+y+' T1040 '+y+' T1300 '+y,'none','stroke="#a6cdd2" stroke-width="3" opacity="'+(.12+n*.012)+'" class="waveLine"')}return s}
-function ship(){return '<g class="ship" transform="translate(0 10)">'+path('M160 354 L1110 354 L1025 510 Q660 560 250 510Z','#202f39','stroke="#b7c1bd" stroke-width="5"')+rect(300,276,620,78,'#d7d9d3',5)+rect(350,248,520,30,'#aeb9b8',4)+rect(430,218,360,32,'#d8d9d2',3)+rect(575,185,115,34,'#c7ceca',2)+rect(610,146,34,40,'#293943',2)+Array.from({length:13},(_,n)=>rect(330+n*43,293,20,20,'#203c49',2)).join('')+Array.from({length:8},(_,n)=>rect(370+n*54,255,28,20,'#344e5b',2)).join('')+line(250,360,1020,360,'#f1e6d1',4)+'</g>'}
-function cabin(x=650,y=460,scale=1){return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+path('M-185 -150 L0 -270 L185 -150Z','#33251d','stroke="#171512" stroke-width="9"')+rect(-160,-154,320,165,'url(#wood)',5,'stroke="#201912" stroke-width="8"')+rect(-34,-122,68,132,'#171714',2,'stroke="#201912" stroke-width="7"')+rect(-127,-112,48,54,'#192a30',1,'stroke="#1a1511" stroke-width="8"')+rect(80,-112,48,54,'#192a30',1,'stroke="#1a1511" stroke-width="8"')+rect(-11,-68,12,12,'#d7b778',6)+'</g>'}
-function sky(kind){return kind==='storm'?rect(0,0,1280,720,'url(#stormSky)')+path('M0 170 Q140 70 290 150 Q410 25 560 130 Q690 45 820 130 Q1000 20 1280 150 L1280 310 L0 310Z','#222d36')+path('M0 235 Q220 110 430 230 Q620 120 820 215 Q1040 105 1280 225 L1280 330 L0 330Z','#303b43')+path('M0 0 L1280 0 L1280 720 L0 720Z','none','class="lightning" fill="#e6f4ff"'):kind==='night'?rect(0,0,1280,720,'#050a14')+Array.from({length:55},(_,n)=>circle((n*197)%1280,(n*83)%280,1.7,'#c8d8df','opacity=".55"')).join('')+circle(1030,125,48,'#d6d5c6','opacity=".18"'):kind==='beach'?rect(0,0,1280,720,'#9bb6b0')+circle(1010,135,58,'#f3d9a8','opacity=".8"'):kind==='jungle'?rect(0,0,1280,720,'url(#jungleGrad)'):kind==='cabin'?rect(0,0,1280,720,'url(#cabinGrad)'):rect(0,0,1280,720,'url(#oceanSky)')}
-function renderArt(s){
- let a=sky(s.kind),cam=s.cam,act=s.action;
- if(['ship','storm','ocean'].includes(s.kind)){
-   a+=rect(0,355,1280,365,'url(#seaGrad)')+waves();
-   if(s.kind!=='ocean')a+=ship();
-   if(act==='deck')a+=person(440,505,1.05,{shirt:'#5a6870',hair:'#33251f'})+person(850,505,1.05,{shirt:'#7b6754',hair:'#201a18'})+person(1010,505,.92,{shirt:'#4d5960',hair:'#44352b'});
-   if(act==='ship-rocking')a+=person(430,510,1.12,{shirt:'#5a6870',pose:'run'})+person(820,515,1.08,{shirt:'#7b6754',pose:'run'})+path('M0 370 Q180 310 360 375 T720 370 T1080 365 T1280 370 L1280 720 L0 720Z','#d4e0df','opacity=".12"');
-   if(act==='black-water')a+=path('M0 410 Q200 380 400 410 T800 410 T1280 410 L1280 520 Q900 495 640 520 Q300 490 0 530Z','#030b12','opacity=".92"')+circle(720,460,100,'#000','opacity=".2" filter="url(#soft)"');
-   if(act==='cloud-wall')a+=path('M650 0 Q740 90 860 65 Q1000 5 1120 100 Q1210 100 1280 55 L1280 360 L650 360Z','#111b25','opacity=".95"');
-   if(act==='lights-flicker')a+=Array.from({length:8},(_,n)=>circle(380+n*72,265,8,'#fff1c1','class="flicker"')).join('');
-   if(act==='ethan-rail'||act==='ethan-looking'||act==='ethan-stumbles'||act==='ethan-turns')a+=line(80,400,1200,400,'#d7d3c7',7)+person(act==='ethan-stumbles'?610:640,515,1.3,{shirt:'#4d6571',hair:'#33251f',pose:act==='ethan-stumbles'?'run':'stand'});
-   if(act==='hallway')a+=rect(0,0,1280,720,'#10171d')+path('M0 0 L410 200 L410 720 L0 720Z','#28343a')+path('M1280 0 L870 200 L870 720 L1280 720Z','#1b272d')+path('M410 200 L870 200 L1000 720 L280 720Z','#35434a')+person(650,600,1.15,{shirt:'#455e68'});
-   if(act==='silhouette')a+=person(990,610,1.7,{shirt:'#080d12',skin:'#080d12',hair:'#080d12'})+circle(990,485,28,'#080d12');
-   if(act==='wave-hits'||act==='water-wall')a+=path('M0 330 Q160 170 320 320 Q480 120 640 310 Q800 120 960 300 Q1120 150 1280 300 L1280 720 L0 720Z','#c0d7d5','opacity=".65"')+path('M0 395 Q180 260 360 390 Q540 245 720 380 Q900 250 1080 390 L1280 340 L1280 720 L0 720Z','#1a586b','opacity=".85"');
-   if(s.kind==='storm')for(let n=0;n<45;n++)a+=line((n*71)%1300,((n*97)%650)-30,(n*71)%1300-35,((n*97)%650)+35,'#cbdadd',2,'opacity=".36"');
- }else if(s.kind==='beach'){
-   a+=rect(0,355,1280,150,'#2b6874')+waves()+path('M0 480 Q240 425 470 475 Q800 420 1280 470 L1280 720 L0 720Z','url(#sandGrad)');
-   a+=tree(130,470,.85)+tree(1120,465,1.05)+tree(1000,460,.72);
-   if(act==='shoreline')a+=path('M0 515 Q180 480 340 520 T680 510 T1020 510 T1280 505','none','stroke="#e8e1c9" stroke-width="12" opacity=".8"');
-   if(act==='ethan-wakes')a+=person(600,600,1.65,{pose:'kneel',shirt:'#536c75'})+path('M500 602 Q600 570 700 605','none','stroke="#b38a64" stroke-width="12"');
-   if(act==='ethan-searches')a+=person(650,620,1.6,{pose:'walk',shirt:'#526a73'});
-   if(act==='empty-horizon')a+=person(640,610,1.2,{shirt:'#526a73'})+path('M0 370 L1280 370','none','stroke="#d8e3dc" stroke-width="2" opacity=".3"');
- }else if(s.kind==='jungle'){
-   a+=path('M0 480 Q240 410 420 500 Q760 390 930 490 Q1120 420 1280 470 L1280 720 L0 720Z','#102b21');
-   for(let n=0;n<11;n++)a+=tree(n*132-40,520,(.65+(n%3)*.22));
-   if(act==='blue-fabric')a+=person(670,620,1.4,{shirt:'#526b75'})+path('M780 310 Q850 300 865 350 L840 380 Q800 350 780 370Z','#2676a8','stroke="#b8d2dc" stroke-width="4"');
-   if(act==='cabin-reveal')a+=cabin(680,570,.92)+person(420,610,1.25,{shirt:'#536b75'});
-   if(act==='smoke')a+=path('M880 380 Q830 300 900 250 Q850 180 930 130 Q900 70 970 30','none','stroke="#d4d0c3" stroke-width="24" opacity=".25" filter="url(#soft)')+person(500,620,1.2,{shirt:'#526b75',pose:'run'});
-   if(act==='fire-camp')a+=circle(690,600,95,'url(#lantern)')+path('M650 630 Q620 560 680 530 Q660 590 710 560 Q730 615 690 640Z','#ef9d45')+line(620,640,760,620,'#493528',12)+rect(820,575,85,55,'#8b8b79',7)+person(470,620,1.25,{shirt:'#526b75'});
-   if(act==='warning-tree')a+=person(480,620,1.3,{shirt:'#526b75'})+path('M740 250 Q900 220 920 470','none','stroke="#d6b778" stroke-width="3" opacity=".5"');
- }else if(s.kind==='cabin'){
-   a+=rect(0,0,1280,720,'#111b1b')+rect(90,60,1100,660,'#26322c')+rect(120,90,1040,630,'url(#wood)')+Array.from({length:12},(_,n)=>line(140+n*90,90,140+n*90,720,'#171a16',5,'opacity=".38"')).join('');
-   if(act==='new-door'||act==='outside-steps')a+=cabin(650,600,1.45)+person(370,630,1.25,{shirt:'#526b75'});
-   if(act==='photograph')a+=rect(480,340,330,210,'#d8d1bd',4,'transform="rotate(-4 645 445)"')+rect(495,355,300,155,'#354a48',2)+Array.from({length:8},(_,n)=>person(530+(n%4)*65,490-Math.floor(n/4)*30,.32,{shirt:n%2?'#687c79':'#9a735e'})).join('')+rect(610,560,130,8,'#d6b77c');
-   if(act==='footprints')a+=rect(0,450,1280,270,'#8a6c4e')+Array.from({length:7},(_,n)=>'<ellipse cx="'+(450+n*54)+'" cy="'+(570-n*26)+'" rx="13" ry="25" fill="#32271f" transform="rotate(-18 '+(450+n*54)+' '+(570-n*26)+')"/>').join('')+person(880,620,1.3,{shirt:'#526b75'});
-   if(act==='ringing-phone'||act==='phone-call')a+=rect(480,440,340,35,'#5e422c',5)+rect(590,360,65,90,'#111a20',9,'stroke="#89989b" stroke-width="4"')+circle(622,380,5,'#b3c5c6')+person(900,620,1.5,{shirt:'#526b75',pose:'point'});
-   if(act==='barricade')a+=cabin(650,610,1.25)+rect(430,560,400,38,'#64452d',4,'transform="rotate(-9 630 580)"')+person(880,620,1.3,{shirt:'#526b75'});
-   if(act==='outside-steps')a+=Array.from({length:5},(_,n)=>'<ellipse cx="'+(720+n*38)+'" cy="'+(580-n*24)+'" rx="14" ry="24" fill="#161c19"/>').join('');
- }else if(s.kind==='night'){
-   a+=rect(0,0,1280,720,'#070d17')+path('M0 500 Q220 380 410 490 Q700 380 880 500 Q1090 400 1280 480 L1280 720 L0 720Z','#101d19');
-   for(let n=0;n<12;n++)a+=tree(n*120-20,590,.72+(n%3)*.14);
-   if(act==='distant-light')a+=circle(970,360,110,'url(#lantern)')+circle(970,360,12,'#f7d88e','class="flicker"')+person(590,640,1.3,{shirt:'#526b75'});
-   if(act==='warning-paper')a+=cabin(650,610,1.18)+person(650,610,1.5,{shirt:'#080f13',skin:'#9e765f'})+rect(705,310,130,95,'#eee8d5',3,'transform="rotate(-4 770 360)"')+line(730,340,810,340,'#34302a',3)+line(730,360,800,360,'#34302a',3);
-   if(act==='crowd')a+=cabin(650,610,1.12)+Array.from({length:24},(_,n)=>person(70+n*50,600-(n%3)*38,.8,{shirt:'#080e12',skin:'#161c1d',hair:'#080e12'})).join('')+Array.from({length:24},(_,n)=>circle(70+n*50,485-(n%3)*38,12,'#111a1b')).join('');
-   if(act==='face-window')a+=rect(0,0,1280,720,'#101a1b')+rect(650,130,360,360,'#172a32',4,'stroke="#b18b5d" stroke-width="14"')+person(825,490,1.5,{shirt:'#526b75'});
-   if(act==='woman-reveal')a+=rect(0,0,1280,720,'#111b1e')+rect(670,80,330,430,'#162a31',3,'stroke="#98764f" stroke-width="12"')+person(835,510,1.7,{female:true,skin:'#d3a184',hair:'#4b3027',shirt:'#7c6661',pants:'#252b30'})+person(450,620,1.5,{shirt:'#526b75'});
-   if(act==='door-opens')a+=cabin(650,610,1.2)+path('M690 460 L835 420 L840 600 L690 620Z','#05090b')+person(450,620,1.35,{shirt:'#526b75'});
-   if(act==='found-you')a+=rect(0,0,1280,720,'#010205')+circle(640,360,230,'#080b10','opacity=".25" filter="url(#soft)"');
- }
- // Camera variation: cinematic framing changes the composition.
- if(cam==='close')a+='<rect x="0" y="0" width="1280" height="720" fill="none" stroke="#000" stroke-width="3"/>';
- if(cam==='wide')a+='<rect x="0" y="0" width="1280" height="720" fill="none" stroke="#000" stroke-width="1"/>';
- if(act==='found-you')a+='<text x="640" y="390" fill="#d7b77d" text-anchor="middle" font-family="Georgia" font-size="54" letter-spacing="12" opacity=".92">FOUND YOU.</text>';
- return '<g class="scene cam-'+cam+'">'+a+'</g>';
-}
-function draw(){
- const s=shots[i];layer.classList.add('fade');
- setTimeout(()=>{layer.innerHTML=renderArt(s);layer.classList.remove('fade')},180);
- $('count').textContent='SHOT '+String(i+1).padStart(2,'0')+' / '+String(shots.length).padStart(2,'0');
- $('bar').style.width=((i+1)/shots.length*100)+'%';
- $('prev').disabled=i===0;$('next').disabled=i===shots.length-1;
-}
-function audioStart(){
- if(muted)return;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
- if(!ambienceNodes.length){const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter(),pad=ctx.createOscillator(),padGain=ctx.createGain();osc.type='sine';osc.frequency.value=48;filter.type='lowpass';filter.frequency.value=110;gain.gain.value=.014;osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start();pad.type='triangle';pad.frequency.value=73.42;padGain.gain.value=.006;pad.connect(padGain);padGain.connect(ctx.destination);pad.start();ambienceNodes=[osc,gain,filter,pad,padGain];}
- }catch(e){console.log('Audio unavailable',e)}
-}
-function soundEffect(){
- if(muted||!ctx)return;
- const s=shots[i],a=s.action;
- const tone=(freq,dur,vol,type='sine',delay=0)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime+delay);g.gain.setValueAtTime(vol,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+delay+dur);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+dur)};
- if(i%2===0){const motif=[146.83,174.61,207.65,164.81];tone(motif[Math.floor(i/2)%motif.length],2.8,.012,'triangle');tone(motif[(Math.floor(i/2)+2)%motif.length]*2,1.9,.004,'sine',.25)}
- if(s.kind==='storm'){tone(48,1.5,.07,'sawtooth');if(i%3===0)tone(62,2,.09,'triangle',.2)}
- if(a==='ringing-phone'){[0,.55,1.1].forEach(t=>{tone(880,.2,.08,'sine',t);tone(660,.2,.07,'sine',t+.22)})}
- if(a==='fire-camp'){tone(130,.4,.04,'triangle')}
- if(a==='outside-steps'){[0,.38,.76].forEach(t=>tone(68,.13,.09,'triangle',t))}
- if(a==='door-opens'){tone(75,1.3,.07,'sawtooth')}
- if(a==='found-you'){tone(55,2,.12,'sawtooth')}
-}
-function stop(){if(timer)clearTimeout(timer);timer=null;playing=false;$('play').textContent='▶'}
-function step(){if(!playing)return;draw();audioStart();soundEffect();timer=setTimeout(()=>{if(i<shots.length-1){i++;step()}else{stop();$('ending').classList.add('show')}},shots[i].duration)}
-function begin(){ $('title').classList.add('hide');$('ending').classList.remove('show');if(!playing){playing=true;audioStart();step()}}
-$('start').onclick=begin;$('play').onclick=()=>{if(playing)stop();else begin()};
-$('next').onclick=()=>{stop();if(i<shots.length-1)i++;draw();begin()};
-$('prev').onclick=()=>{stop();i=Math.max(0,i-1);draw();begin()};
-$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'SOUND OFF':'SOUND ON';if(ambienceNodes.length){try{ambienceNodes[1].gain.value=muted?0:.014;if(ambienceNodes[4])ambienceNodes[4].gain.value=muted?0:.006}catch(e){}}};
-$('replay').onclick=()=>{stop();i=0;draw();begin()};
-draw();
-</script>
-</body></html>
+function startShot(n){current=Math.max(0,Math.min(shots.length-1,n));const s=shots[current];build(s);$('chapter').textContent='CHAPTER '+s.ch+' · '+s.title;$('caption').textContent=s.caption;$('bar').style.width=((current+1)/shots.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===shots.length-1;shotTimer=0;shotDuration=s.time||7;camera.userData.from=camera.position.clone();camera.userData.target=new THREE.Vector3(s.cam[3],s.cam[4],s.cam[5]);}
+function next(){startShot(current+1)}function previous(){startShot(current-1)}
+function audioStart(){if(muted||audio)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const master=audio.createGain();master.gain.value=.12;master.connect(audio.destination);const osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();osc.type='triangle';osc.frequency.value=55;filter.type='lowpass';filter.frequency.value=180;gain.gain.value=.28;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();const pad=audio.createOscillator(),pg=audio.createGain();pad.type='sine';pad.frequency.value=82.4;pg.gain.value=.09;pad.connect(pg);pg.connect(master);pad.start();audioNodes=[master,gain,pg]}catch(e){}}
+function audioStop(){if(audio){audio.close();audio=null;audioNodes=[]}}
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'SOUND OFF':'SOUND ON';if(muted)audioStop();else audioStart()};
+$('start').onclick=()=>{$('intro').classList.add('hide');$('loading').classList.add('hide');audioStart();playing=true;$('play').textContent='PAUSE';startShot(0)};
+$('next').onclick=next;$('prev').onclick=previous;$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY';if(playing)audioStart()};
+function animate(){raf=requestAnimationFrame(animate);const dt=Math.min(.05,clock.getDelta());if(playing){shotTimer+=dt;if(shotTimer>shotDuration){if(current<shots.length-1)next();else{playing=false;$('play').textContent='REPLAY'}}}
+const t=performance.now()*.001;world.traverse(o=>{if(o.userData.wave)o.position.x=Math.sin(t*.7+o.position.z)*1.5;if(o.userData.rain)o.position.y-=dt*12;if(o.userData.legL){const a=Math.sin(t*7)*.18;o.userData.legL.rotation.z=a;o.userData.legR.rotation.z=-a;o.userData.armL.rotation.z=-a*.7;o.userData.armR.rotation.z=a*.7}});
+if(camera.userData.target&&playing){const target=camera.userData.target;camera.position.x+=Math.sin(t*.13)*.0009;camera.position.lerp(new THREE.Vector3(camera.position.x,camera.position.y,camera.position.z),.01);camera.lookAt(target)}
+renderer.render(scene,camera)}
+const clock=new THREE.Clock();function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+startShot(0);$('loading').classList.add('hide');animate();
+</script></body></html>
