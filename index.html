@@ -17,6 +17,11 @@ const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07121b);scene.fog=new THREE.FogExp2(0x111a20,.014);
 const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;$('stage').appendChild(renderer.domElement);
+scene.add(camera);
+const firstPersonHands=new THREE.Group();camera.add(firstPersonHands);
+const sleeveMat=mat(0x344653),skinMat=mat(0xb98164);
+function makeHand(side){const arm=new THREE.Mesh(new THREE.CylinderGeometry(.075,.105,.52,12),sleeveMat);arm.position.set(side*.34,-.43,-.62);arm.rotation.z=side*.16;firstPersonHands.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),skinMat);hand.position.set(side*.34,-.68,-.68);firstPersonHands.add(hand);for(let f=0;f<4;f++){const finger=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,.12,8),skinMat);finger.position.set(side*.34+(f-1.5)*.045,-.77,-.69);finger.rotation.z=(f-1.5)*-.13;firstPersonHands.add(finger)}}
+makeHand(-1);makeHand(1);
 scene.add(new THREE.HemisphereLight(0x9eb7c9,0x211912,1.15));
 const sun=new THREE.DirectionalLight(0xffdfb1,2.1);sun.position.set(-7,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const fill=new THREE.PointLight(0x9bb7c8,.35,35);fill.position.set(0,4,4);scene.add(fill);
@@ -63,13 +68,13 @@ const shots=[
 {ch:1,room:'corridor',cam:[-5,1.8,6,0,1.4,-5],caption:'Ethan walks the narrow passageway.',time:7,person:[-2,0,{walk:true}]},
 {ch:1,room:'bunks',cam:[5,2,7,-4,1,-2],caption:'Rows of bunks line the sleeping quarters.',time:7},
 {ch:1,room:'bridge',cam:[-4,2.2,4,0,2,-9],caption:'The bridge windows look out over a darkening sea.',time:7,people:[[0,0,{}],[2,1,{shirt:0x6a594b}]]},
-{ch:1,deck:true,storm:false,cam:[10,4,12,0,1,-5],caption:'The calm ocean stretches beyond the rail.',time:7},
-{ch:1,deck:true,storm:true,cam:[-8,3,9,0,1,-3],caption:'The sky begins to change.',time:7},
+{ch:1,room:'bridge',storm:false,cam:[10,4,12,0,1,-5],caption:'The calm ocean stretches beyond the rail.',time:7},
+{ch:1,room:'corridor',storm:true,cam:[-8,3,9,0,1,-3],caption:'The sky begins to change.',time:7},
 {ch:2,room:'corridor',storm:true,cam:[0,1.8,8,0,1.5,-8],caption:'The ship groans as the storm reaches it.',time:7,person:[0,0,{walk:true}]},
 {ch:2,room:'engine',storm:true,cam:[8,2.5,7,0,1.5,-2],caption:'Deep below, the machinery shudders.',time:7},
-{ch:2,deck:true,storm:true,cam:[-10,4,10,0,1,-5],caption:'Waves crash over the deck.',time:8,people:[[-2,0,{walk:true}],[2,-1,{walk:true}]]},
+{ch:2,room:'corridor',storm:true,cam:[-10,4,10,0,1,-5],caption:'Waves crash over the deck.',time:8,people:[[-2,0,{walk:true}],[2,-1,{walk:true}]]},
 {ch:2,room:'bridge',storm:true,cam:[0,2.4,5,0,1.5,-9],caption:'The crew struggle to keep control.',time:7,people:[[-2,0,{walk:true}],[2,0,{walk:true}]]},
-{ch:2,deck:true,storm:true,cam:[0,5,14,0,0,-7],caption:'A wall of water rises beside the ship.',time:8},
+{ch:2,room:'corridor',storm:true,cam:[0,5,14,0,0,-7],caption:'A wall of water rises beside the ship.',time:8},
 {ch:2,room:'corridor',storm:true,cam:[5,1.7,7,-3,1,-4],caption:'The lights flicker. Ethan turns toward the noise.',time:7,person:[-1,0,{walk:true}]},
 {ch:3,beach:true,cam:[12,5,16,0,0,0],caption:'Silence. The shore is unfamiliar.',time:8},
 {ch:3,beach:true,cam:[2,1.5,5,0,1,0],caption:'Ethan wakes alone on the sand.',time:7,person:[0,1,{walk:true}]},
@@ -100,13 +105,13 @@ function build(s){clear();scene.fog=new THREE.FogExp2(s.storm?0x303b45:s.night?0
 if(s.room)shipInterior(s.room);else if(s.deck)shipDeck(s.storm);else if(s.beach)beach();else if(s.jungle||s.night) s.night?nightOutside():jungle();else ocean();
 if(s.cabin){cabinInterior();if(s.night){scene.background.set(0x05080d);scene.fog=new THREE.FogExp2(0x090d12,.025)}}
 if(s.storm){const rainMat=mat(0x8fa9b4,.3);for(let i=0;i<80;i++){let r=box(world,(Math.random()-.5)*28,Math.random()*8,(Math.random()-.5)*30,.018,.5,.018,rainMat);r.userData.rain=true;movers.push(r)}}
-if(s.person)person(s.person[0],s.person[1],s.person[2]);if(s.people)s.people.forEach(p=>person(p[0],p[1],p[2]));
+// First-person perspective: Ethan is the camera; no third-person character cutouts.
 if(s.prop==='phone'){propPhone(0,1.1,1)}if(s.prop==='paper'){propPaper(0,1.1,1)}
 if(s.night&&s.cabin){const moon=new THREE.PointLight(0x8ba9d5,1.5,18);moon.position.set(0,3,-6);world.add(moon)}
-cameraTo(...s.cam);
+const look=new THREE.Vector3(s.cam[3],s.cam[4],s.cam[5]);const origin=new THREE.Vector3(s.cam[0],s.cam[1],s.cam[2]);const direction=origin.clone().sub(look).normalize();const pov=look.clone().add(direction.multiplyScalar(4.2));pov.y=1.68;camera.position.copy(pov);camera.lookAt(pov.clone().add(new THREE.Vector3(-direction.x*.8,-.08,-direction.z*.8)));
 if(s.storm){sun.intensity=.55;fill.intensity=.2}else if(s.night){sun.intensity=.12;fill.intensity=.12}else{sun.intensity=1.6;fill.intensity=.3}
 }
-function startShot(n){current=Math.max(0,Math.min(shots.length-1,n));const s=shots[current];build(s);$('chapter').textContent='CHAPTER '+s.ch+' · '+s.title;$('caption').textContent=s.caption;$('bar').style.width=((current+1)/shots.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===shots.length-1;shotTimer=0;shotDuration=s.time||7;camera.userData.base=camera.position.clone();camera.userData.look=new THREE.Vector3(s.cam[3],s.cam[4],s.cam[5]);camera.userData.shotStart=performance.now();playSceneEffect(s);}
+function startShot(n){current=Math.max(0,Math.min(shots.length-1,n));const s=shots[current];build(s);$('chapter').textContent='CHAPTER '+s.ch+' · '+s.title;$('caption').textContent=s.caption;$('bar').style.width=((current+1)/shots.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===shots.length-1;shotTimer=0;shotDuration=s.time||7;camera.userData.base=camera.position.clone();camera.userData.look=camera.position.clone().add(new THREE.Vector3(0,0,-6));camera.userData.shotStart=performance.now();playSceneEffect(s);}
 function next(){startShot(current+1)}function previous(){startShot(current-1)}
 function audioStart(){if(muted||audio)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const master=audio.createGain();master.gain.value=.12;master.connect(audio.destination);const osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();osc.type='triangle';osc.frequency.value=55;filter.type='lowpass';filter.frequency.value=180;gain.gain.value=.28;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();const pad=audio.createOscillator(),pg=audio.createGain();pad.type='sine';pad.frequency.value=82.4;pg.gain.value=.09;pad.connect(pg);pg.connect(master);pad.start();audioNodes=[master,gain,pg]}catch(e){}}
 function audioStop(){if(audio){audio.close();audio=null;audioNodes=[]}}
@@ -116,7 +121,7 @@ $('start').onclick=()=>{$('intro').classList.add('hide');$('loading').classList.
 $('next').onclick=next;$('prev').onclick=previous;$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY';if(playing)audioStart()};
 function animate(){raf=requestAnimationFrame(animate);const dt=Math.min(.05,clock.getDelta());if(playing){shotTimer+=dt;if(shotTimer>shotDuration){if(current<shots.length-1)next();else{playing=false;$('play').textContent='REPLAY'}}}
 const t=performance.now()*.001;world.traverse(o=>{if(o.userData.wave)o.position.x=Math.sin(t*.7+o.position.z)*1.5;if(o.userData.rain)o.position.y-=dt*12;if(o.userData.legL){const a=Math.sin(t*7)*.18;o.userData.legL.rotation.z=a;o.userData.legR.rotation.z=-a;o.userData.armL.rotation.z=-a*.7;o.userData.armR.rotation.z=a*.7}});
-if(camera.userData.base&&camera.userData.look&&playing){const p=Math.min(1,shotTimer/shotDuration),ease=p*p*(3-2*p),base=camera.userData.base;const dolly=(p-.5)*.42;camera.position.set(base.x+Math.sin(p*Math.PI)*.12,base.y+Math.sin(p*Math.PI)*.08,base.z-dolly);camera.lookAt(camera.userData.look)}
+if(camera.userData.base&&camera.userData.look&&playing){const p=Math.min(1,shotTimer/shotDuration),base=camera.userData.base;const walk=(shots[current].room||shots[current].jungle||shots[current].beach)?Math.sin(t*2.8)*.025:0;const dolly=(p-.5)*.28;camera.position.set(base.x+Math.sin(p*Math.PI)*.09,1.68+walk+Math.sin(t*1.4)*.012,base.z-dolly);camera.lookAt(camera.position.clone().add(new THREE.Vector3(Math.sin(t*.25)*.025,-.04,-6)))}firstPersonHands.position.y=Math.sin(t*2.8)*.008;
 renderer.render(scene,camera)}
 const clock=new THREE.Clock();function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
 startShot(0);$('loading').classList.add('hide');animate();
