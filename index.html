@@ -55,7 +55,7 @@ function person(x,z,opts={}){
  const foreL=cyl(g,-.39,.83,.025,.065,.07,.34,skin),foreR=cyl(g,.39,.83,.025,.065,.07,.34,skin);
  foreL.rotation.z=-.18;foreR.rotation.z=.18;
  sphere(g,-.4,.64,.04,.085,.09,.08,skin);sphere(g,.4,.64,.04,.085,.09,.08,skin);
- g.userData={legL,legR,armL,armR,foreL,foreR,walk:!!opts.walk,phase:Math.random()*6};
+ g.userData={legL,legR,armL,armR,foreL,foreR,walk:!!opts.walk,phase:Math.random()*6,walkSpeed:opts.speed||.72,walkStart:new THREE.Vector3(x,0,z),walkTravel:0};
  if(opts.walk)movers.push(g);return g;
 }
 function windowFrame(x,y,z,w,h){box(world,x,y,z,w+.14,.12,.16,M.darkwood);box(world,x,y+h,z,w+.14,.12,.16,M.darkwood);box(world,x-w/2,y+h/2,z,.12,h,.16,M.darkwood);box(world,x+w/2,y+h/2,z,.12,h,.16,M.darkwood);box(world,x,y+h/2,z-.025,w,h,.035,M.glass);box(world,x,y+h/2,z-.05,.045,h,M.cream);box(world,x,y+h/2,z-.05,w,.045,M.cream)}
@@ -78,7 +78,12 @@ function jungle(){clear();scene.background.set(0x19382b);scene.fog=new THREE.Fog
 function cabinInterior(){clear();scene.background.set(0x17130f);scene.fog=new THREE.FogExp2(0x21180f,.02);addFloor(14,16,M.darkwood);wall(0,2,-8,14,4,.4,M.wood);wall(-7,2,0,.4,4,16,M.wood);wall(7,2,0,.4,4,16,M.wood);for(let x=-6;x<7;x+=1.2){box(world,x,3.95,0,.08,.12,16,M.wood2)}windowFrame(-3,1.6,-7.75,2.2,1.6);windowFrame(3,1.6,-7.75,2.2,1.6);door(0,1,-7.75,1.4,2.2);box(world,-3,.75,-2,2.6,.16,1.2,M.wood2);box(world,-3,1.1,-2,.3,.55,.3,M.metal);box(world,3,.6,1,2,.15,1,M.wood2);cyl(world,3,1,1,.12,.12,.8,M.metal);box(world,0,1.2,3,1.5,.16,1,M.wood2);box(world,0,1.35,3,.6,.1,.7,M.paper);lamp(-4,3,-1,0xffb55e);lamp(4,2.8,4,0xffa64d)}
 function nightOutside(){jungle();scene.background.set(0x030a12);scene.fog=new THREE.FogExp2(0x07111a,.035);for(let i=0;i<35;i++){let x=(Math.random()-.5)*45,z=(Math.random()-.5)*45;const l=sphere(world,x,1.5+Math.random()*3,z,.06,.06,.06,mat(0xd8d4a0));}}
 function propPhone(x,y,z){box(world,x,y,z,.42,.12,.62,M.black);box(world,x,y+.07,z,.32,.015,.48,M.glass);for(let i=0;i<9;i++)sphere(world,x-.12+(i%3)*.12,y+.09,z-.12+Math.floor(i/3)*.12,.018,.012,.018,M.cream)}
-function propPaper(x,y,z){box(world,x,y,z,.9,.03,1.1,M.paper);for(let i=0;i<4;i++)box(world,x,y+.02,z-.3+i*.18,.6,.012,.018,M.darkwood)}
+function paperTexture(title,lines=[]){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;const ctx=canvas.getContext('2d');ctx.fillStyle='#d9cfb5';ctx.fillRect(0,0,512,640);ctx.fillStyle='#6b5b43';ctx.font='bold 34px Georgia';ctx.fillText(title,36,72);ctx.strokeStyle='#9b8c70';ctx.lineWidth=2;lines.forEach((line,i)=>{ctx.beginPath();ctx.moveTo(38,130+i*48);ctx.lineTo(460,130+i*48);ctx.stroke();ctx.fillStyle='#554b3b';ctx.font='22px Georgia';ctx.fillText(line,40,120+i*48)});return new THREE.CanvasTexture(canvas)}
+function propPaper(x,y,z,kind='note'){const g=new THREE.Group();g.position.set(x,y,z);world.add(g);const mesh=new THREE.Mesh(new THREE.BoxGeometry(.92,.035,1.12),M.paper);mesh.castShadow=true;g.add(mesh);const texture=paperTexture(kind==='warning'?'GET OUT':kind==='note'?'A NOTE':'FIELD NOTES',kind==='warning'?['LEAVE THIS PLACE','DO NOT STAY HERE']:kind==='note'?['If you found this,','you are not alone.']:['North trail','Cabin · 2 miles']);const face=new THREE.Mesh(new THREE.PlaneGeometry(.84,1.02),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));face.rotation.x=-Math.PI/2;face.position.y=.021;g.add(face);return g}
+function propPhoto(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);world.add(g);box(g,0,0,0,1.12,.08,1.35,M.darkwood);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;const ctx=canvas.getContext('2d');ctx.fillStyle='#b9b19c';ctx.fillRect(0,0,512,640);ctx.fillStyle='#53635c';ctx.fillRect(18,18,476,604);ctx.fillStyle='#a5a18a';ctx.fillRect(28,300,456,310);ctx.fillStyle='#33453d';ctx.beginPath();ctx.moveTo(20,390);ctx.lineTo(140,160);ctx.lineTo(260,390);ctx.fill();ctx.beginPath();ctx.moveTo(190,390);ctx.lineTo(330,120);ctx.lineTo(490,390);ctx.fill();ctx.fillStyle='#d6c9a9';ctx.fillRect(210,330,72,170);ctx.fillStyle='#26352f';ctx.fillRect(226,355,18,34);ctx.fillRect(250,355,18,34);const tex=new THREE.CanvasTexture(canvas);const img=new THREE.Mesh(new THREE.PlaneGeometry(.94,1.16),new THREE.MeshBasicMaterial({map:tex}));img.position.set(0,.047,0);g.add(img);return g}
+function hangingFabric(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);world.add(g);const rope=cyl(g,0,.25,0,.025,.025,.55,M.rust,8);const cloth=new THREE.Mesh(new THREE.PlaneGeometry(.62,1.05,8,12),new THREE.MeshStandardMaterial({color:0xb8a88a,roughness:1,side:THREE.DoubleSide}));cloth.position.set(.03,-.35,0);cloth.rotation.y=.08;cloth.castShadow=true;g.add(cloth);g.userData.fabric=true;movers.push(g);return g}
+function footprints(x,z){for(let i=0;i<9;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),M.darkwood);f.scale.set(.7,.08,1.45);f.position.set(x+(i%2?-.22:.22),-.005,z-i*.55);world.add(f)}}
+function propPhone(x,y,z){box(world,x,y,z,.42,.12,.62,M.black);box(world,x,y+.07,z,.32,.015,.48,M.glass);for(let i=0;i<9;i++)sphere(world,x-.12+(i%3)*.12,y+.09,z-.12+Math.floor(i/3)*.12,.018,.012,.018,M.cream)}
 function cameraTo(x,y,z,tx,ty,tz){camera.position.set(x,y,z);camera.lookAt(tx,ty,tz)}
 const shots=[
 {ch:1,title:'THE VOYAGE',room:'bridge',cam:[0,2.8,5,0,1.8,-9],caption:'A ship cuts through the open water.',time:8},
@@ -98,15 +103,15 @@ const shots=[
 {ch:3,beach:true,cam:[2,1.5,5,0,1,0],caption:'Ethan wakes alone on the sand.',time:7,person:[0,1,{walk:true}]},
 {ch:3,beach:true,cam:[-5,2,7,0,1,-5],caption:'He searches the empty shoreline.',time:7,person:[1,-1,{walk:true}]},
 {ch:3,jungle:true,cam:[0,2,10,0,2,-6],caption:'Something catches his eye among the trees.',time:7},
-{ch:3,jungle:true,cam:[-4,1.8,5,0,1,-5],caption:'A strip of fabric hangs from a branch.',time:7},
+{ch:3,jungle:true,cam:[-4,2.1,5,0,2,-5],caption:'A torn strip of fabric hangs from a low branch, fluttering in the breeze.',time:7,prop:'fabric'},
 {ch:4,jungle:true,cam:[12,4,14,0,1,-3],caption:'A cabin appears beyond the trees.',time:8},
 {ch:4,cabin:true,cam:[5,2.2,7,0,1,-4],caption:'The cabin door stands slightly open.',time:7},
 {ch:4,cabin:true,cam:[0,2,6,0,1,-6],caption:'Inside, dust hangs in the still air.',time:7},
-{ch:4,cabin:true,cam:[-4,1.6,5,0,1,-4],caption:'An old photograph lies on the table.',time:7,prop:'paper'},
-{ch:4,jungle:true,cam:[1,1.3,5,0,.2,-3],caption:'Footprints lead away from the cabin.',time:7},
+{ch:4,cabin:true,cam:[-4,1.6,5,0,1,-4],caption:'An old photograph lies on the table, its edges worn and curled.',time:7,prop:'photo'},
+{ch:4,jungle:true,cam:[1,1.3,5,0,.2,-3],caption:'Fresh footprints press into the damp earth and lead away from the cabin.',time:7,prop:'footprints'},
 {ch:5,jungle:true,cam:[14,4,13,0,1,-4],caption:'Smoke rises somewhere deeper inland.',time:8},
 {ch:5,jungle:true,cam:[-6,2.5,7,0,1,-3],caption:'A clearing opens between the trees.',time:7,people:[[0,0,{}],[2,-1,{shirt:0x71624e}]]},
-{ch:5,jungle:true,cam:[3,2,6,0,1,-5],caption:'A warning has been left where he will find it.',time:7,prop:'paper'},
+{ch:5,jungle:true,cam:[3,2,6,0,1,-5],caption:'A warning note has been pinned to a tree.',time:7,prop:'warning'},
 {ch:5,cabin:true,cam:[3,1.8,6,0,1,2],caption:'A phone begins to ring inside the cabin.',time:7,prop:'phone'},
 {ch:5,cabin:true,cam:[-2,1.6,4,0,1,2],caption:'The call connects. No one speaks at first.',time:8,person:[0,0,{}]},
 {ch:5,cabin:true,cam:[0,1.8,7,0,1,-6],caption:'Footsteps approach from outside.',time:7},
@@ -146,8 +151,17 @@ function addCast(s){
 function build(s){clear();scene.fog=new THREE.FogExp2(s.storm?0x303b45:s.night?0x07111a:0x111a20,s.storm?.024:s.night?.03:.014);scene.background.set(s.storm?0x29343e:s.night?0x050b13:s.beach?0x8ba9a4:s.jungle?0x1b382b:s.cabin?0x21180f:0x182833);
 if(s.room)shipInterior(s.room);else if(s.deck)shipDeck(s.storm);else if(s.beach)beach();else if(s.jungle||s.night) s.night?nightOutside():jungle();else ocean();
 if(s.cabin){cabinInterior();if(s.night){scene.background.set(0x05080d);scene.fog=new THREE.FogExp2(0x090d12,.025)}}
-if(s.storm){const rainMat=mat(0x8fa9b4,.3);for(let i=0;i<80;i++){let r=box(world,(Math.random()-.5)*28,Math.random()*8,(Math.random()-.5)*30,.018,.5,.018,rainMat);r.userData.rain=true;movers.push(r)}}
-if(s.prop==='phone'){propPhone(0,1.1,1)}if(s.prop==='paper'){propPaper(0,1.1,1)}
+if(s.storm){const rainMat=mat(0x8fa9b4,.3);for(let i=0;i<130;i++){let r=box(world,(Math.random()-.5)*28,Math.random()*8,(Math.random()-.5)*30,.018,.5,.018,rainMat);r.userData.rain=true;movers.push(r)}}
+// Add lived-in detail: ropes, crates, gauges, loose gear and foliage that moves with the setting.
+if(s.room){for(let i=0;i<7;i++){const z=-9+i*2.7;box(world,-6.8,.55,z,.8,1,.8,i%2?M.wood2:M.darkwood);cyl(world,6.6,2.9,z,.07,.07,2.4,M.rust,8)}if(s.room==='mess'){for(let i=0;i<5;i++){cyl(world,-4+i*2,.18,-9,.12,.12,.28,M.steel,12);sphere(world,-4+i*2,.34,-9,.12,.08,.12,M.cream)}}}
+if(s.jungle||s.night){for(let i=0;i<16;i++){const vine=cyl(world,(Math.random()-.5)*24,3+Math.random()*2,(Math.random()-.5)*22,.025,.04,3,M.leaf2,6);vine.rotation.z=(Math.random()-.5)*.8;vine.userData.vine=true;movers.push(vine)}}
+if(s.cabin){for(let i=0;i<4;i++){box(world,-5+i*3,.22,5,.65,.42,.55,i%2?M.wood2:M.darkwood)}box(world,-4,1.35,1,.06,.5,.06,M.rust);sphere(world,4,.28,-1,.3,.2,.3,M.cream)}
+if(s.prop==='phone'){propPhone(0,1.1,1)}
+if(s.prop==='paper'||s.prop==='note'){propPaper(0,1.1,1,'note')}
+if(s.prop==='warning'){propPaper(0,1.1,1,'warning')}
+if(s.prop==='photo'){propPhoto(0,1.1,1)}
+if(s.prop==='fabric'){hangingFabric(0,4,-3)}
+if(s.prop==='footprints'){footprints(0,3)}
 if(s.night&&s.cabin){const moon=new THREE.PointLight(0x8ba9d5,1.5,18);moon.position.set(0,3,-6);world.add(moon)}
 addCast(s);
 camera.position.set(s.cam[0],s.cam[1],s.cam[2]);camera.lookAt(s.cam[3],s.cam[4],s.cam[5]);
@@ -170,15 +184,18 @@ function playSceneEffect(s){
  if(muted||!audio)return;
  try{
   stopSceneAmbience();const t=audio.currentTime,master=audioNodes[0],cap=s.caption.toLowerCase();
-  if(s.storm){noiseLoop('highpass',1150,.022);noiseLoop('lowpass',260,.032)}
+  if(s.storm){noiseLoop('highpass',1450,.035);noiseLoop('lowpass',260,.032)}
   else if(s.room||s.deck){noiseLoop('lowpass',180,.012)}
-  if(cap.includes('groan')||s.storm){
+  if(s.jungle||s.night)noiseLoop('highpass',2200,.009);
+  if(cap.includes('fabric')||cap.includes('cloth'))noiseLoop('highpass',3200,.014);
+  if(cap.includes('footprint')||cap.includes('walk')||cap.includes('search'))noiseLoop('bandpass',900,.006);
+  if(cap.includes('groan')||s.storm||s.room){
    const osc=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain();
    osc.type='sawtooth';osc.frequency.setValueAtTime(78,t);osc.frequency.exponentialRampToValueAtTime(34,t+2.1);
    filter.type='lowpass';filter.frequency.value=190;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(cap.includes('groan')?.095:.045,t+.28);gain.gain.exponentialRampToValueAtTime(.0001,t+2.4);
    osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+2.5);
   }
-  if(s.storm||s.beach||s.deck){
+  if(s.storm||s.beach||s.deck||s.jungle){
    const size=audio.sampleRate*1.4,buf=audio.createBuffer(1,size,audio.sampleRate),data=buf.getChannelData(0);
    for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/size,2);
    const src=audio.createBufferSource(),nf=audio.createBiquadFilter(),ng=audio.createGain();
@@ -191,7 +208,9 @@ $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'SOUND OFF':'S
 $('start').onclick=()=>{$('intro').classList.add('hide');$('loading').classList.add('hide');audioStart();playing=true;$('play').textContent='PAUSE';startShot(0)};
 $('next').onclick=next;$('prev').onclick=previous;$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY';if(playing)audioStart()};
 function animate(){raf=requestAnimationFrame(animate);const dt=Math.min(.05,clock.getDelta());if(playing){shotTimer+=dt;if(shotTimer>shotDuration){if(current<shots.length-1)next();else{playing=false;$('play').textContent='REPLAY'}}}
-const t=performance.now()*.001;world.traverse(o=>{if(o.userData.wave)o.position.x=Math.sin(t*.7+o.position.z)*1.5;if(o.userData.rain)o.position.y-=dt*12;if(o.userData.legL){const a=o.userData.walk?Math.sin(t*7+o.userData.phase)*.24:Math.sin(t*1.5+o.userData.phase)*.025;o.userData.legL.rotation.z=a;o.userData.legR.rotation.z=-a;o.userData.armL.rotation.z=-a*.7;o.userData.armR.rotation.z=a*.7;if(o.userData.foreL)o.userData.foreL.rotation.z=-a*.45;if(o.userData.foreR)o.userData.foreR.rotation.z=a*.45}});
+const t=performance.now()*.001;world.traverse(o=>{if(o.userData.wave)o.position.x=Math.sin(t*.7+o.position.z)*1.5;if(o.userData.rain)o.position.y-=dt*12;if(o.userData.fabric){o.rotation.z=Math.sin(t*3.1)*.12;o.children[1].rotation.y=Math.sin(t*3.8)*.2}
+if(o.userData.vine)o.rotation.x=Math.sin(t*1.7+o.position.x)*.035;
+if(o.userData.legL){const a=o.userData.walk?Math.sin(t*7+o.userData.phase)*.24:Math.sin(t*1.5+o.userData.phase)*.025;o.userData.legL.rotation.z=a;o.userData.legR.rotation.z=-a;o.userData.armL.rotation.z=-a*.7;o.userData.armR.rotation.z=a*.7;if(o.userData.foreL)o.userData.foreL.rotation.z=-a*.45;if(o.userData.foreR)o.userData.foreR.rotation.z=a*.45;if(o.userData.walk){o.userData.walkTravel+=dt*o.userData.walkSpeed;o.position.z=o.userData.walkStart.z-o.userData.walkTravel;if(o.userData.walkTravel>3.2){o.userData.walkTravel=0;o.position.z=o.userData.walkStart.z}}}});
 if(camera.userData.base&&camera.userData.target&&playing){const p=Math.min(1,shotTimer/shotDuration),base=camera.userData.base,target=camera.userData.target;const dolly=(p-.5)*.22;camera.position.set(base.x+Math.sin(p*Math.PI)*.08,base.y+Math.sin(t*1.2)*.012,base.z+dolly);camera.lookAt(target.x+Math.sin(t*.22)*.035,target.y,target.z);}
 renderer.render(scene,camera)}
 const clock=new THREE.Clock();function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
